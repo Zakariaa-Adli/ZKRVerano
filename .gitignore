@@ -23,7 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 # Large media - keep selected files
-public/Music/*
+
 !public/Music/Hot.m4a
 !public/Music/PROVENZA.mp3
 !public/Music/leavemealone (Anton Khabbaz Remix)(1).m4a
