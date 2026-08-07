@@ -1,0 +1,107 @@
+{
+  "aot": {
+    "folder": "aot",
+    "cover": "/anime/aot/cover.jpg",
+    "poster": "/anime/aot/poster.jpg",
+    "gallery": [
+      "/anime/aot/gallery/erwin.jpg",
+      "/anime/aot/gallery/filaq.jpg",
+      "/anime/aot/gallery/haji.jpg",
+      "/anime/aot/gallery/Mikasa.jpg",
+      "/anime/aot/gallery/zak.jpg"
+    ]
+  },
+  "berserk-1997": {
+    "folder": "berserk-1997",
+    "cover": "/anime/berserk-1997/cover.jpg",
+    "poster": "/anime/berserk-1997/poster.jpg",
+    "gallery": [
+      "/anime/berserk-1997/gallery/smile.jpg",
+      "/anime/berserk-1997/gallery/tormento.jpg",
+      "/anime/berserk-1997/gallery/tuff.jpg"
+    ]
+  },
+  "cowboy-bebop": {
+    "folder": "cowboy-bebop",
+    "cover": "/anime/cowboy-bebop/cover.jpg",
+    "poster": "/anime/cowboy-bebop/poster.jpg",
+    "gallery": [
+      "/anime/cowboy-bebop/gallery/bang.jpg",
+      "/anime/cowboy-bebop/gallery/yeh.jpg"
+    ]
+  },
+  "evangelion": {
+    "folder": "evangelion",
+    "cover": "/anime/evangelion/cover.jpg",
+    "poster": "/anime/evangelion/poster.jpg",
+    "gallery": [
+      "/anime/evangelion/gallery/eyes.jpg",
+      "/anime/evangelion/gallery/huh.jpg"
+    ]
+  },
+  "fullmetal-alchemist": {
+    "folder": "fullmetal-alchemist",
+    "cover": "/anime/fullmetal-alchemist/cover.jpg",
+    "poster": "/anime/fullmetal-alchemist/poster.jpg",
+    "gallery": [
+      "/anime/fullmetal-alchemist/gallery/ed.jpg",
+      "/anime/fullmetal-alchemist/gallery/edfma.jpg"
+    ]
+  },
+  "gto": {
+    "folder": "gto",
+    "cover": "/anime/gto/cover.jpg",
+    "poster": "/anime/gto/poster.jpg",
+    "gallery": [
+      "/anime/gto/gallery/asskill.jpg",
+      "/anime/gto/gallery/yes.jpg"
+    ]
+  },
+  "hunter-x-hunter": {
+    "folder": "hunter-x-hunter",
+    "cover": "/anime/hunter-x-hunter/cover.jpg",
+    "poster": "/anime/hunter-x-hunter/poster.jpg",
+    "gallery": [
+      "/anime/hunter-x-hunter/gallery/chain.jpg",
+      "/anime/hunter-x-hunter/gallery/chrollo.jpg",
+      "/anime/hunter-x-hunter/gallery/gonkilua.jpg"
+    ]
+  },
+  "jujutsu-kaisen": {
+    "folder": "jujutsu-kaisen",
+    "cover": "/anime/jujutsu-kaisen/cover.webp",
+    "poster": "/anime/jujutsu-kaisen/poster.jpg",
+    "gallery": [
+      "/anime/jujutsu-kaisen/gallery/hh.jpg",
+      "/anime/jujutsu-kaisen/gallery/mae.webp"
+    ]
+  },
+  "monster": {
+    "folder": "monster",
+    "cover": "/anime/monster/cover.jpg",
+    "poster": "/anime/monster/poster.jpg",
+    "gallery": [
+      "/anime/monster/gallery/gohan.jpg",
+      "/anime/monster/gallery/monster.jpg"
+    ]
+  },
+  "one-piece": {
+    "folder": "one-piece",
+    "cover": "/anime/one-piece/cover.jpg",
+    "poster": "/anime/one-piece/poster.jpg",
+    "gallery": [
+      "/anime/one-piece/gallery/king%20of%20hell.jpg",
+      "/anime/one-piece/gallery/squad.jpeg"
+    ]
+  },
+  "vinland-saga": {
+    "folder": "vinland saga",
+    "cover": "/anime/vinland%20saga/cover.jpg",
+    "poster": "/anime/vinland%20saga/poster.jpg",
+    "gallery": [
+      "/anime/vinland%20saga/gallery/ash.jpg",
+      "/anime/vinland%20saga/gallery/king.jpg",
+      "/anime/vinland%20saga/gallery/thorfinn.jpg"
+    ]
+  }
+}
