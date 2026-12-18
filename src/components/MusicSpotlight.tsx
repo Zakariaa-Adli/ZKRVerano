@@ -50,7 +50,7 @@ export default function MusicSpotlight() {
                     <div className="flex items-center gap-4 py-1.5 group">
                       <button
                         onClick={() => player.play(t.slug)}
-                        className={`shrink-0 w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
+                        className={`shrink-0 w-11 h-11 rounded-full border flex items-center justify-center transition-colors ${
                           isActive
                             ? "border-coral bg-coral text-plum"
                             : "border-white/25 text-foam hover:border-coral hover:text-coral"
@@ -70,7 +70,7 @@ export default function MusicSpotlight() {
                       </button>
                       <Link
                         to={`/music/${t.slug}`}
-                        className={`flex-1 min-w-0 truncate font-sans font-semibold tracking-[-0.01em] text-lg md:text-xl transition-all duration-300 group-hover:translate-x-1 ${
+                        className={`self-stretch flex items-center min-h-11 flex-1 min-w-0 truncate font-sans font-semibold tracking-[-0.01em] text-lg md:text-xl transition-all duration-300 group-hover:translate-x-1 ${
                           isActive ? "text-coral" : "text-foam group-hover:text-coral"
                         }`}
                       >
@@ -96,7 +96,7 @@ export default function MusicSpotlight() {
 
             <Link
               to="/music"
-              className="hairline-draw inline-block mt-8 label text-muted-dark hover:text-foam transition-colors"
+              className="hairline-draw inline-flex items-center min-h-11 mt-6 label text-muted-dark hover:text-foam transition-colors"
             >
               Open the full tracklist →
             </Link>

@@ -12,7 +12,10 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
  * the playable rows. On mobile the record sits above the list, smaller.
  */
 export default function MusicCollection() {
-  usePageMeta("Music — ZKR VERANO", "A personal summer soundtrack archive with real, playable tracks.");
+  usePageMeta({
+    title: "Music — ZKR VERANO",
+    description: "A personal summer soundtrack archive with real, playable tracks.",
+  });
   const reduced = useReducedMotion();
   const player = usePlayer();
   const playing = Boolean(player.track && player.isPlaying);
@@ -88,11 +91,11 @@ export default function MusicCollection() {
                     active ? "bg-[#ff6b4a]/10" : "hover:bg-white/[0.045]"
                   }`}
                 >
-                  <div className="grid grid-cols-[40px_26px_minmax(0,1fr)_auto] items-center gap-3 md:gap-4 px-1.5 min-h-[64px] group">
+                  <div className="grid grid-cols-[44px_26px_minmax(0,1fr)_auto] items-center gap-3 md:gap-4 px-1.5 min-h-[64px] group">
                     <button
                       onClick={() => player.play(track.slug)}
                       aria-label={isPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
-                      className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-200 active:scale-95 ${
+                      className={`w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-200 active:scale-95 ${
                         active
                           ? "border-coral bg-coral text-plum"
                           : "border-white/25 text-foam hover:border-coral hover:text-coral hover:bg-coral/10"
@@ -116,7 +119,7 @@ export default function MusicCollection() {
 
                     <Link
                       to={`/music/${track.slug}`}
-                      className={`font-sans font-medium text-base md:text-[1.05rem] leading-snug truncate transition-all duration-300 group-hover:translate-x-1 ${
+                      className={`self-stretch flex items-center min-h-11 font-sans font-medium text-base md:text-[1.05rem] leading-snug truncate transition-all duration-300 group-hover:translate-x-1 ${
                         active ? "text-coral" : "text-foam group-hover:text-coral"
                       }`}
                     >

@@ -2,7 +2,11 @@ import { Link } from "react-router-dom";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function NotFound() {
-  usePageMeta("Not Found — ZKR VERANO");
+  usePageMeta({
+    title: "Not Found — ZKR VERANO",
+    description: "This page is not part of the ZKR VERANO archive.",
+    noindex: true,
+  });
   return (
     <section className="relative min-h-[78svh] bg-ink text-foam flex items-center overflow-hidden">
       <div className="shell py-32">

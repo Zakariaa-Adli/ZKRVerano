@@ -45,7 +45,7 @@ export default function MiniPlayer() {
         <div className="shell py-2.5 flex items-center gap-3 md:gap-6">
           <button
             onClick={() => player.toggle()}
-            className="shrink-0 w-10 h-10 rounded-full bg-coral text-ink flex items-center justify-center hover:bg-[#ff7d61] active:scale-95 transition"
+            className="shrink-0 w-11 h-11 rounded-full bg-coral text-ink flex items-center justify-center hover:bg-[#ff7d61] active:scale-95 transition"
             aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
           >
             {playing ? (
@@ -78,7 +78,7 @@ export default function MiniPlayer() {
           <div className="flex items-center gap-1 shrink-0">
             <button
               onClick={() => player.prev()}
-              className="w-10 h-10 flex items-center justify-center text-muted-dark hover:text-foam transition-colors"
+              className="w-11 h-11 flex items-center justify-center text-muted-dark hover:text-foam transition-colors"
               aria-label="Previous track"
             >
               <svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
@@ -87,7 +87,7 @@ export default function MiniPlayer() {
             </button>
             <button
               onClick={() => player.next()}
-              className="w-10 h-10 flex items-center justify-center text-muted-dark hover:text-foam transition-colors"
+              className="w-11 h-11 flex items-center justify-center text-muted-dark hover:text-foam transition-colors"
               aria-label="Next track"
             >
               <svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">

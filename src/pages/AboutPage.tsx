@@ -27,10 +27,11 @@ const LINES = [
  * a deeper-paper colophon that closes the site's name.
  */
 export default function AboutPage() {
-  usePageMeta(
-    "About — ZKR VERANO",
-    "ZKR VERANO is a personal archive of the things Zakaria watched, listened to, and wanted to remember."
-  );
+  usePageMeta({
+    title: "About — ZKR VERANO",
+    description:
+      "ZKR VERANO is a personal archive of the things Zakaria watched, listened to, and wanted to remember.",
+  });
   const [logoOk, setLogoOk] = useState(true);
   const reduced = useReducedMotion();
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -99,7 +100,7 @@ export default function AboutPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${l.label} — opens in a new tab`}
-                    className="label inline-flex items-center rounded-full border border-inktext/25 px-5 py-2.5 hover:bg-inktext hover:text-paper hover:border-inktext transition-colors duration-200"
+                    className="label inline-flex items-center min-h-11 rounded-full border border-inktext/25 px-5 py-2.5 hover:bg-inktext hover:text-paper hover:border-inktext transition-colors duration-200"
                   >
                     {l.label}
                   </a>

@@ -7,7 +7,7 @@ const MODE_COLOR: Record<TideMode, string> = {
   ocean: "#2fe0f0", // cover — ocean swell
   story: "#b58cff", // anime — projector violet
   wave: "#ff6b4a", // music — coral waveform
-  grid: "#c2452d", // daylight rooms — print red
+  grid: "#b03c26", // daylight rooms — print red
 };
 
 /**

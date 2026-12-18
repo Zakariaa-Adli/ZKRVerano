@@ -3,7 +3,7 @@
  * Fixed bar that adapts to the room: light ink-on-transparent over dark
  * rooms, ink-on-paper over the daylight rooms. The logo mark returns home.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useReducedMotion } from "../hooks/useReducedMotion";
@@ -31,6 +31,8 @@ export default function Nav({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [logoOk, setLogoOk] = useState(true);
   const reduced = useReducedMotion();
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -50,13 +52,46 @@ export default function Nav({ tone = "dark" }: { tone?: "dark" | "light" }) {
     setMobileOpen(false);
   }, [pathname]);
 
+  // Mobile menu: initial focus, focus trap (menu links + the close toggle),
+  // Escape to close, and focus restore to the toggle on close.
   useEffect(() => {
     if (!mobileOpen) return;
+    const overlay = overlayRef.current;
+    const toggle = toggleRef.current;
+    const focusTimer = requestAnimationFrame(() => {
+      overlay?.querySelector<HTMLElement>("a[href]")?.focus();
+    });
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const links = Array.from(overlay?.querySelectorAll<HTMLElement>("a[href]") ?? []);
+      const order: HTMLElement[] = toggle ? [...links, toggle] : links;
+      if (order.length === 0) return;
+      // Move focus manually so the loop works even in browsers that skip
+      // links during native Tab navigation (Safari / WebKit default).
+      e.preventDefault();
+      const active = document.activeElement as HTMLElement | null;
+      const index = active ? order.indexOf(active) : -1;
+      const nextIndex = e.shiftKey
+        ? index <= 0
+          ? order.length - 1
+          : index - 1
+        : index === -1 || index === order.length - 1
+          ? 0
+          : index + 1;
+      order[nextIndex]?.focus();
     };
+
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      cancelAnimationFrame(focusTimer);
+      window.removeEventListener("keydown", onKey);
+      toggle?.focus();
+    };
   }, [mobileOpen]);
 
   const light = tone === "light" && !mobileOpen;
@@ -90,7 +125,7 @@ export default function Nav({ tone = "dark" }: { tone?: "dark" | "light" }) {
             <span className="label tracking-[0.24em]">ZKR</span>
           </Link>
 
-          <ul className="hidden md:flex items-center gap-8 lg:gap-10">
+          <ul className="hidden md:flex items-center gap-8 lg:gap-10 flex-wrap">
             {DESKTOP_LINKS.map((l) => {
               const active = isActivePath(pathname, l.to);
               return (
@@ -116,19 +151,20 @@ export default function Nav({ tone = "dark" }: { tone?: "dark" | "light" }) {
           </ul>
 
           <button
-            className={`md:hidden w-11 h-11 -mr-2 flex items-center justify-center ${textClass}`}
+            ref={toggleRef}
+            className={`md:hidden w-14 h-14 -mr-2 flex items-center justify-center ${textClass}`}
             onClick={() => setMobileOpen((o) => !o)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           >
             {mobileOpen ? (
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <line x1="3" y1="3" x2="17" y2="17" />
                 <line x1="17" y1="3" x2="3" y2="17" />
               </svg>
             ) : (
-              <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" strokeWidth="1.4">
+              <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                 <line x1="0" y1="1" x2="22" y2="1" />
                 <line x1="0" y1="7" x2="22" y2="7" />
                 <line x1="0" y1="13" x2="22" y2="13" />
@@ -141,7 +177,11 @@ export default function Nav({ tone = "dark" }: { tone?: "dark" | "light" }) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            ref={overlayRef}
             id="mobile-nav"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -161,7 +201,7 @@ export default function Nav({ tone = "dark" }: { tone?: "dark" | "light" }) {
                     <Link
                       to={l.to}
                       aria-current={active ? "page" : undefined}
-                      className="flex items-baseline gap-4"
+                      className="flex items-baseline gap-4 py-1"
                     >
                       <span className="label text-muted-dark w-6">{l.num}</span>
                       <span

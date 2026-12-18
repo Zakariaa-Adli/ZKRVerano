@@ -1,171 +1,13 @@
-@import "tailwindcss";
 
-/* ============================================================
-   ZKR VERANO — TIDE ATLAS DESIGN SYSTEM
-   One archive, six rooms. Dark sea-ink spine for Home, Anime and
-   Music; warm paper rooms for Gallery, Favorites and About.
-   Tokens first, then base, then the small set of shared utilities.
-   ============================================================ */
-
-@theme {
-  /* Core brand */
-  --color-ink: #0b0f14;      /* deep sea ink */
-  --color-ink-2: #121821;    /* raised dark surface */
-  --color-foam: #f7f2e8;     /* primary text on dark */
-  --color-paper: #f3ede2;    /* warm paper */
-  --color-paper2: #e9e0d0;   /* deeper paper */
-  --color-cream: #f0e7d8;    /* keepsake cream */
-  --color-inktext: #1a1c20;  /* primary text on paper */
-  --color-muted-dark: #a7a093; /* secondary text on dark */
-  --color-body-dark: #cbc5b8;  /* body copy on dark */
-  --color-muted-light: #5e5a52; /* secondary text on paper */
-
-  /* Room accents */
-  --color-cyan: #2fe0f0;
-  --color-coral: #ff6b4a;
-  --color-amber: #ffb454;
-  --color-violet: #b58cff;
-  --color-night: #0d0b14;
-  --color-plum: #1a0f12;
-  --color-printred: #c2452d;
-  --color-seablue: #274c77;
-
-  /* Type */
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+/* Add after line 188 in src/index.css */
+@media (min-width: 641px) {
+  .animate-hero-kenburns {
+    overflow: hidden;
+  }
 }
 
-:root {
-  /* Motion tokens */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-tide: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Legacy variable names — mapped onto Tide Atlas so any component
-     still reading the old names keeps the new palette. */
-  --ink: var(--color-ink);
-  --ink-deep: #070a0e;
-  --surface: var(--color-ink-2);
-  --foam: var(--color-foam);
-  --foam-dim: var(--color-body-dark);
-  --foam-faint: var(--color-muted-dark);
-  --gold: var(--color-amber);
-  --coral: var(--color-coral);
-  --violet: var(--color-violet);
-  --ocean: var(--color-cyan);
-  --glass-border: rgba(247, 242, 232, 0.12);
-}
-
-html {
-  scroll-behavior: smooth;
-  background: var(--color-ink);
-  color-scheme: dark light;
-}
-
-body {
-  margin: 0;
-  overflow-x: hidden;
-  background: var(--color-ink);
-  color: var(--color-foam);
-  font-family: var(--font-sans);
-  font-feature-settings: "ss01", "cv11";
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-::selection {
-  background: var(--color-cyan);
-  color: var(--color-ink);
-}
-
-a,
-button {
-  -webkit-tap-highlight-color: transparent;
-}
-
-a:focus-visible,
-button:focus-visible,
-[tabindex]:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--color-cyan);
-  outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Light rooms get a dark focus ring so it stays visible on paper. */
-.room-paper a:focus-visible,
-.room-paper button:focus-visible,
-.room-paper [tabindex]:focus-visible,
-.room-paper input:focus-visible {
-  outline-color: var(--color-printred);
-}
-
-.tabular {
-  font-variant-numeric: tabular-nums;
-}
-
-/* ---------- Shared layout helpers ---------- */
-
-.shell {
-  width: 100%;
-  max-width: 1440px;
-  margin-inline: auto;
-  padding-inline: 1.25rem;
-}
-@media (min-width: 640px) {
-  .shell { padding-inline: 2.5rem; }
-}
-@media (min-width: 1024px) {
-  .shell { padding-inline: 4rem; }
-}
-
-/* Functional label: JetBrains Mono, 12px minimum, never decorative clutter. */
-.label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 500;
-}
-
-.display {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-}
-
-.font-display { font-family: var(--font-display); }
-.font-mono { font-family: var(--font-mono); }
-
-/* Thin underline that draws in from the left on hover/focus. */
-.hairline-draw {
-  position: relative;
-}
-.hairline-draw::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 100%;
-  bottom: -3px;
-  height: 1px;
-  background: currentColor;
-  transition: right 0.35s var(--ease-out);
-}
-.hairline-draw:hover::after,
-.hairline-draw:focus-visible::after,
-.hairline-draw[data-active="true"]::after {
-  right: 0;
-}
-
-.img-reveal {
+img-reveal {
   animation: img-reveal 0.8s var(--ease-tide) both;
 }
 @keyframes img-reveal {
@@ -182,10 +24,29 @@ input:focus-visible {
 .marquee-track {
   display: flex;
   width: max-content;
+  max-width: 100%;
   animation: marquee-scroll var(--marquee-duration, 38s) linear infinite;
+  overflow-x: hidden;
 }
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+@media (max-width: 640px) {
+  .marquee-track {
+    width: 100% !important;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .marquee-track > div[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (min-width: 641px) {
+  .marquee-track {
+    width: max-content;
+  }
 }
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
@@ -204,10 +65,17 @@ input:focus-visible {
 .animate-hero-kenburns {
   animation: hero-kenburns 30s ease-in-out infinite alternate;
   will-change: transform;
+  max-transform: none;
 }
 @keyframes hero-kenburns {
   from { transform: scale(1.02) translate(0, 0); }
-  to { transform: scale(1.1) translate(-0.8%, -0.6%); }
+  to { transform: scale(1.1) translate(-0.3%, -0.3%); }
+}
+
+/* Cap hero image max-width to prevent viewport overflow */
+.hero-image {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Equalizer bars for the now-playing row. */
@@ -237,35 +105,79 @@ input:focus-visible {
 input[type="range"].seek {
   -webkit-appearance: none;
   appearance: none;
+  height: 28px;
   background: transparent;
   cursor: pointer;
+  touch-action: pan-y;
 }
 input[type="range"].seek::-webkit-slider-runnable-track {
-  height: 3px;
+  height: 4px;
   border-radius: 99px;
   background: rgba(247, 242, 232, 0.18);
 }
 input[type="range"].seek::-moz-range-track {
-  height: 3px;
+  height: 4px;
   border-radius: 99px;
   background: rgba(247, 242, 232, 0.18);
 }
 input[type="range"].seek::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  margin-top: -5.5px;
-  height: 14px;
-  width: 14px;
+  margin-top: -7px;
+  height: 18px;
+  width: 18px;
   border-radius: 999px;
   background: var(--color-coral);
   border: 2px solid var(--color-plum);
 }
 input[type="range"].seek::-moz-range-thumb {
-  height: 14px;
-  width: 14px;
+  height: 18px;
+  width: 18px;
   border-radius: 999px;
   background: var(--color-coral);
   border: 2px solid var(--color-plum);
+}
+
+button[aria-label="Open navigation menu"],
+button[aria-label="Close navigation menu"] {
+  min-width: 40px !important;
+  min-height: 40px !important;
+}
+
+/* Minimum touch target size for all main/header buttons and links */
+main button,
+header button,
+main a[href],
+footer a[href] {
+  min-height: 44px !important;
+  min-width: 44px !important;
+}
+
+/* Ensure all main/footer links meet 44px touch target minimum */
+main a[href],
+footer a[href] {
+  min-height: 44px !important;
+  min-width: 44px !important;
+  display: inline-block !important;
+  line-height: 44px !important;
+}
+
+
+
+/* Constrain hero image to viewport width */
+#home picture,
+#home img {
+  max-width: 100vw;
+}
+
+/* Prevent any horizontal overflow at the document level */
+html {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+body {
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 /* ---------- Reduced motion ---------- */
@@ -280,7 +192,18 @@ input[type="range"].seek::-moz-range-thumb {
     scroll-behavior: auto !important;
   }
   .animate-hero-kenburns,
-  .marquee-track,
+  .marquee-track {
+    animation: none !important;
+  }
+  .marquee-track {
+    /* Show the real items once, not a paused looping strip. */
+    width: auto;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .marquee-track > div[aria-hidden="true"] {
+    display: none;
+  }
   .eq-bar {
     animation: none !important;
   }

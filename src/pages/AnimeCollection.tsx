@@ -15,10 +15,11 @@ const FEATURED = getAnimeBySlug("frieren") ?? ANIME[0];
  * plates that lift on hover.
  */
 export default function AnimeCollection() {
-  usePageMeta(
-    "Anime — ZKR VERANO",
-    "The anime Zakaria has watched, kept as a night-screening archive: posters, studios, episodes and synopses."
-  );
+  usePageMeta({
+    title: "Anime — ZKR VERANO",
+    description:
+      "The anime Zakaria has watched, kept as a night-screening archive: posters, studios, episodes and synopses.",
+  });
   const reduced = useReducedMotion();
   const [filter, setFilter] = useState<string>("All");
 
@@ -66,7 +67,7 @@ export default function AnimeCollection() {
                 key={g}
                 onClick={() => setFilter(g)}
                 aria-pressed={active}
-                className={`label rounded-full px-4 py-2 border transition-colors duration-200 ${
+                className={`label inline-flex items-center min-h-11 rounded-full px-4 py-2 border transition-colors duration-200 ${
                   active
                     ? "bg-violet text-night border-violet"
                     : "border-white/15 text-muted-dark hover:text-foam hover:border-white/40"

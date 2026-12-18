@@ -86,7 +86,7 @@ export default function LoadingScreen({ children }: { children: ReactNode }) {
             aria-hidden={ready}
           >
             <div className="flex flex-col items-center gap-7">
-              <h1 className="display italic text-[13vw] md:text-[4.5vw] leading-none flex overflow-hidden">
+              <div className="display italic text-[13vw] md:text-[4.5vw] leading-none flex overflow-hidden" aria-hidden="true">
                 {WORDMARK.split("").map((char, i) => (
                   <motion.span
                     key={i}
@@ -102,7 +102,7 @@ export default function LoadingScreen({ children }: { children: ReactNode }) {
                     {char === " " ? "\u00A0" : char}
                   </motion.span>
                 ))}
-              </h1>
+              </div>
 
               <div className="w-44 h-px bg-white/15 overflow-hidden">
                 <motion.div
@@ -111,7 +111,9 @@ export default function LoadingScreen({ children }: { children: ReactNode }) {
                   transition={{ duration: 0.25, ease: "easeOut" }}
                 />
               </div>
-              <span className="label text-muted-dark tabular">{String(progress).padStart(3, "0")}%</span>
+              <span className="label text-muted-dark tabular" aria-hidden="true">
+                {String(progress).padStart(3, "0")}%
+              </span>
             </div>
           </motion.div>
         )}

@@ -48,12 +48,14 @@ export default function MusicDetail() {
   const player = usePlayer();
   const isThisTrack = player.track?.slug === slug;
 
-  usePageMeta(
-    track ? `${track.title} — ZKR VERANO` : "Not Found — ZKR VERANO",
-    track
+  usePageMeta({
+    title: track ? `${track.title} — ZKR VERANO` : "Not Found — ZKR VERANO",
+    description: track
       ? `${track.title}${track.artist !== "—" ? ` by ${track.artist}` : ""} — from Zakaria's personal summer soundtrack.`
-      : undefined
-  );
+      : "This track is not part of the ZKR VERANO archive.",
+    type: track ? "article" : "website",
+    noindex: !track,
+  });
 
   if (!track) {
     return (
@@ -84,7 +86,7 @@ export default function MusicDetail() {
     >
       <ReadingProgress color="var(--color-coral)" />
       <div className="shell pt-32 md:pt-40 pb-24 md:pb-32">
-        <Link to="/music" className="label text-foam/80 hover:text-coral transition-colors">
+        <Link to="/music" className="label inline-flex items-center min-h-11 text-foam/80 hover:text-coral transition-colors">
           ← Sunset radio
         </Link>
 
@@ -188,7 +190,7 @@ export default function MusicDetail() {
             <ul role="list" className="border-t border-white/12">
               {related.map((r) => (
                 <li key={r.slug} className="border-b border-white/12">
-                  <Link to={`/music/${r.slug}`} className="group flex items-center justify-between gap-4 py-4">
+                  <Link to={`/music/${r.slug}`} className="group flex items-center justify-between gap-4 min-h-11 py-4">
                     <span className="font-sans font-medium text-lg truncate group-hover:text-coral transition-colors">
                       {r.title.toLowerCase()}
                     </span>

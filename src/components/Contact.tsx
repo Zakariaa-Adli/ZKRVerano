@@ -38,7 +38,7 @@ export default function Contact() {
             <span className="label text-muted-dark block mb-3">MORE TO COME</span>
             <a
               href="mailto:zr7791474@gmail.com?subject=Project%20Inquiry"
-              className="hairline-draw text-lg text-foam hover:text-cyan transition-colors"
+              className="hairline-draw inline-flex items-center min-h-11 text-lg text-foam hover:text-cyan transition-colors"
             >
               Say hello
             </a>
@@ -46,7 +46,7 @@ export default function Contact() {
         </div>
 
         <div className="border-t border-white/10 pt-7 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <ul role="list" className="flex flex-wrap gap-x-7 gap-y-3">
+          <ul role="list" className="flex flex-wrap gap-x-4 gap-y-1">
             {LINKS.map((link) => {
               const mail = link.href.startsWith("mailto:");
               return (
@@ -55,7 +55,7 @@ export default function Contact() {
                     href={link.href}
                     target={mail ? undefined : "_blank"}
                     rel={mail ? undefined : "noopener noreferrer"}
-                    className="label text-muted-dark hover:text-foam transition-colors"
+                    className="label inline-flex items-center justify-center min-h-11 min-w-11 text-muted-dark hover:text-foam transition-colors"
                     aria-label={mail ? "Email Zakaria" : `${link.label} — opens in a new tab`}
                   >
                     {link.label}

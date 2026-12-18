@@ -104,7 +104,7 @@ export default function AnimeSpotlight() {
                 <Link
                   key={a.slug}
                   to={`/anime/${a.slug}`}
-                  className="label text-muted-dark hover:text-foam transition-colors"
+                  className="label inline-flex items-center min-h-11 text-muted-dark hover:text-foam transition-colors"
                 >
                   {a.title}
                 </Link>

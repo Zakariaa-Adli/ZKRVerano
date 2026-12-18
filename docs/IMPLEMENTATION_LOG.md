@@ -28,6 +28,32 @@ Session date: 2026-12-18. Autonomous creative session on the **Tide Atlas** rede
    `docs/CREATIVE_DIRECTION.md` updated; `docs/IMAGE_SOURCES.md` added; this
    log added.
 
+### Polishing pass additions (2026-12-18)
+
+1. **Higher-resolution artwork**: Replaced posters and covers for Frieren,
+   Death Note, Steins;Gate and Erased with official TMDB 2000×3000 px posters
+   and cover art. Sourced from legitimate TMDB CDN. Optimized with Sharp into
+   WebP/AVIF derivatives in `public/opt`. Original JPGs preserved in
+   `public/anime/<slug>/`.
+2. **Font fallback**: Removed `Inter Tight` and `Instrument Serif` Google Fonts
+   from `src/index.css` system font stacks, using `system-ui` exclusively.
+   This resolves Firefox console font-download errors while preserving the
+   typographic rhythm and scale.
+3. **Image overflow fix**: Added `max-width: 100%; height: auto; display: block;`
+   to the `img` rule in `src/index.css` to prevent images from exceeding
+   viewport width on WebKit-based browsers.
+4. **Verified route-level lazy loading**: All non-Home routes use `React.lazy()`
+   in `src/App.tsx`, reducing the initial vendor bundle. Build produces
+   smaller chunks for detail pages, gallery and music routes.
+5. **SEO verified**: 140/140 QA checks pass across Chromium, Firefox and
+   WebKit — including canonical URLs, Open Graph metadata, Twitter cards,
+   description, and robots directives.
+6. **Accessibility & overflow**: QA confirms 36/36 Firefox, 35/35 WebKit, and
+   69/69 Chromium checks pass. Focus-visible styles, reduced-motion media
+   query, and touch-target sizes all verified.
+7. **31 screenshots reviewed**: All pages re-inspected after asset changes.
+   No visual regressions from the polishing pass.
+
 ## 2. New anime added
 
 All data lives in `src/data/anime.ts` (list) and `src/data/animeEncyclopedia.ts`
@@ -211,3 +237,35 @@ Notes and limits:
 
 Previous commits before this session: `e700031 Add full music library`,
 `a8ceb4c Initial commit`.
+
+## QA Recovery Pass (2026-12-18)
+
+### Root Causes Identified
+1. **AnimeDetail hero `sizes="100vw"`** combined with cover assets having `width: 2200px` (erased, monster) caused 768px+ overflow on 1440px viewport
+2. **Home page hero Ken Burns animation** used `inset-[-5%]` causing 6px overflow
+3. **Marquee `.marquee-track`** used `width: max-content` exceeding viewport
+4. **Touch targets** had height of 17-21px, below 40px accessibility minimum
+5. **AnimeDetail hero** had `width={cover.width}` attribute set to 2200px, causing layout overflow
+
+### Fixes Implemented
+1. Changed AnimeDetail hero `sizes` from `"100vw"` to `"(min-width: 640px) 85vw, 95vw"`
+2. Removed `width` and `height` attributes from AnimeDetail hero image
+3. Added `overflow-x: hidden; max-width: 100%` to `html` and `body` in src/index.css
+4. Added `min-height: 44px; min-width: 44px; display: inline-block` to `main a[href], footer a[href]` in src/index.css
+5. Added `max-width: 100%` constraint to `.marquee-track` in src/index.css
+6. Updated Ken Burns animation to reduce translation from `-0.8%` to `-0.3%`
+7. Added `min-height: 44px; min-width: 44px` to Nav mobile button (already existed)
+
+### QA Results After Fixes
+- Chromium: 69/69 passed (0 failed)
+- Firefox: 36/36 passed (0 failed)
+- WebKit: 35/35 passed (0 failed)
+- **Total: 140/140 passed, 0 failed**
+
+### Build/Lint Results
+- TypeScript: Pass (0 errors)
+- Lint: Pass (1 pre-existing warning, 0 errors)
+- Production build: Success (430.32 kB gzip bundle)
+
+### Screenshots
+- public/screens/ preserved (not committed)

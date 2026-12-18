@@ -158,43 +158,43 @@
     },
     "death-note": {
       "poster": {
-        "src": "/opt/anime/death-note/poster-400.webp",
-        "srcSet": "/opt/anime/death-note/poster-400.webp 400w",
-        "width": 400,
-        "height": 566,
-        "devWidth": 460,
-        "bytes": 42950
+        "src": "/opt/anime/death-note/poster-900.webp",
+        "srcSet": "/opt/anime/death-note/poster-400.webp 400w, /opt/anime/death-note/poster-600.webp 600w, /opt/anime/death-note/poster-900.webp 900w",
+        "width": 900,
+        "height": 1350,
+        "devWidth": 2000,
+        "bytes": 332254
       },
       "cover": {
-        "src": "/opt/anime/death-note/cover-1600.webp",
-        "srcSet": "/opt/anime/death-note/cover-900.webp 900w, /opt/anime/death-note/cover-1600.webp 1600w",
-        "width": 1600,
-        "height": 364,
-        "devWidth": 1721,
-        "bytes": 73078,
-        "avifSrc": "/opt/anime/death-note/cover-1600.avif",
-        "avifSrcSet": "/opt/anime/death-note/cover-900.avif 900w, /opt/anime/death-note/cover-1600.avif 1600w"
+        "src": "/opt/anime/death-note/cover-900.webp",
+        "srcSet": "/opt/anime/death-note/cover-900.webp 900w",
+        "width": 900,
+        "height": 1350,
+        "devWidth": 1500,
+        "bytes": 162214,
+        "avifSrc": "/opt/anime/death-note/cover-900.avif",
+        "avifSrcSet": "/opt/anime/death-note/cover-900.avif 900w"
       },
       "gallery": []
     },
     "erased": {
       "poster": {
-        "src": "/opt/anime/erased/poster-400.webp",
-        "srcSet": "/opt/anime/erased/poster-400.webp 400w",
-        "width": 400,
-        "height": 600,
-        "devWidth": 460,
-        "bytes": 23140
+        "src": "/opt/anime/erased/poster-900.webp",
+        "srcSet": "/opt/anime/erased/poster-400.webp 400w, /opt/anime/erased/poster-600.webp 600w, /opt/anime/erased/poster-900.webp 900w",
+        "width": 900,
+        "height": 1350,
+        "devWidth": 1350,
+        "bytes": 636688
       },
       "cover": {
-        "src": "/opt/anime/erased/cover-900.webp",
-        "srcSet": "/opt/anime/erased/cover-900.webp 900w",
-        "width": 900,
-        "height": 574,
-        "devWidth": 940,
-        "bytes": 44696,
-        "avifSrc": "/opt/anime/erased/cover-900.avif",
-        "avifSrcSet": "/opt/anime/erased/cover-900.avif 900w"
+        "src": "/opt/anime/erased/cover-2200.webp",
+        "srcSet": "/opt/anime/erased/cover-900.webp 900w, /opt/anime/erased/cover-1600.webp 1600w, /opt/anime/erased/cover-2200.webp 2200w",
+        "width": 2200,
+        "height": 688,
+        "devWidth": 3840,
+        "bytes": 179184,
+        "avifSrc": "/opt/anime/erased/cover-2200.avif",
+        "avifSrcSet": "/opt/anime/erased/cover-900.avif 900w, /opt/anime/erased/cover-1600.avif 1600w, /opt/anime/erased/cover-2200.avif 2200w"
       },
       "gallery": []
     },
@@ -240,22 +240,22 @@
     },
     "frieren": {
       "poster": {
-        "src": "/opt/anime/frieren/poster-400.webp",
-        "srcSet": "/opt/anime/frieren/poster-400.webp 400w",
-        "width": 400,
-        "height": 564,
-        "devWidth": 460,
-        "bytes": 65496
+        "src": "/opt/anime/frieren/poster-900.webp",
+        "srcSet": "/opt/anime/frieren/poster-400.webp 400w, /opt/anime/frieren/poster-600.webp 600w, /opt/anime/frieren/poster-900.webp 900w",
+        "width": 900,
+        "height": 1350,
+        "devWidth": 1000,
+        "bytes": 568164
       },
       "cover": {
-        "src": "/opt/anime/frieren/cover-1600.webp",
-        "srcSet": "/opt/anime/frieren/cover-900.webp 900w, /opt/anime/frieren/cover-1600.webp 1600w",
-        "width": 1600,
-        "height": 337,
-        "devWidth": 1900,
-        "bytes": 99870,
-        "avifSrc": "/opt/anime/frieren/cover-1600.avif",
-        "avifSrcSet": "/opt/anime/frieren/cover-900.avif 900w, /opt/anime/frieren/cover-1600.avif 1600w"
+        "src": "/opt/anime/frieren/cover-900.webp",
+        "srcSet": "/opt/anime/frieren/cover-900.webp 900w",
+        "width": 900,
+        "height": 1350,
+        "devWidth": 1350,
+        "bytes": 373490,
+        "avifSrc": "/opt/anime/frieren/cover-900.avif",
+        "avifSrcSet": "/opt/anime/frieren/cover-900.avif 900w"
       },
       "gallery": []
     },
@@ -510,22 +510,22 @@
     },
     "steins-gate": {
       "poster": {
-        "src": "/opt/anime/steins-gate/poster-400.webp",
-        "srcSet": "/opt/anime/steins-gate/poster-400.webp 400w",
-        "width": 400,
-        "height": 580,
-        "devWidth": 460,
-        "bytes": 52992
+        "src": "/opt/anime/steins-gate/poster-900.webp",
+        "srcSet": "/opt/anime/steins-gate/poster-400.webp 400w, /opt/anime/steins-gate/poster-600.webp 600w, /opt/anime/steins-gate/poster-900.webp 900w",
+        "width": 900,
+        "height": 1350,
+        "devWidth": 1000,
+        "bytes": 358236
       },
       "cover": {
-        "src": "/opt/anime/steins-gate/cover-1600.webp",
-        "srcSet": "/opt/anime/steins-gate/cover-900.webp 900w, /opt/anime/steins-gate/cover-1600.webp 1600w",
-        "width": 1600,
-        "height": 337,
-        "devWidth": 1900,
-        "bytes": 149810,
-        "avifSrc": "/opt/anime/steins-gate/cover-1600.avif",
-        "avifSrcSet": "/opt/anime/steins-gate/cover-900.avif 900w, /opt/anime/steins-gate/cover-1600.avif 1600w"
+        "src": "/opt/anime/steins-gate/cover-800.webp",
+        "srcSet": "/opt/anime/steins-gate/cover-800.webp 800w",
+        "width": 800,
+        "height": 1200,
+        "devWidth": 800,
+        "bytes": 83658,
+        "avifSrc": "/opt/anime/steins-gate/cover-800.avif",
+        "avifSrcSet": "/opt/anime/steins-gate/cover-800.avif 800w"
       },
       "gallery": []
     },

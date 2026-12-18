@@ -26,12 +26,20 @@ export default function AnimeDetail() {
   const coverScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   const coverOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.45]);
 
-  usePageMeta(
-    entry ? `${entry.title} — ZKR VERANO` : "Not Found — ZKR VERANO",
-    entry
-      ? `${entry.title} (${entry.genre}) — an entry in Zakaria's personal anime archive.`
-      : undefined
-  );
+  const coverMeta = entry ? getCoverAsset(entry.slug) : undefined;
+
+  usePageMeta({
+    title: entry ? `${entry.title} — ZKR VERANO` : "Not Found — ZKR VERANO",
+    description: entry
+      ? `${entry.title} (${entry.genre}${entry.year ? `, ${entry.year}` : ""}) — an entry in Zakaria's personal anime archive.`
+      : "This anime entry is not part of the ZKR VERANO archive.",
+    image: coverMeta?.src,
+    imageAlt: entry ? `${entry.title} key art` : undefined,
+    imageWidth: coverMeta?.width,
+    imageHeight: coverMeta?.height,
+    type: entry ? "article" : "website",
+    noindex: !entry,
+  });
 
   if (!entry) {
     return (
@@ -88,14 +96,12 @@ export default function AnimeDetail() {
           <motion.img
             src={cover.src}
             srcSet={cover.srcSet}
-            sizes="100vw"
-            width={cover.width}
-            height={cover.height}
+            sizes="(min-width: 640px) 85vw, 95vw"
             alt={`${entry.title} key art`}
             fetchPriority="high"
             decoding="async"
             style={reduced ? undefined : { scale: coverScale, opacity: coverOpacity }}
-            className="absolute inset-0 w-full h-full object-cover object-center [filter:saturate(0.94)_brightness(0.86)]"
+            className="absolute inset-0 w-full h-full object-cover object-center max-w-full"
           />
         ) : (
           <div className="absolute inset-0 bg-ink-2" />
@@ -111,7 +117,7 @@ export default function AnimeDetail() {
 
         <div className="absolute inset-x-0 bottom-0">
           <div className="shell pb-9 md:pb-12">
-            <Link to="/anime" className="label text-foam/80 hover:text-violet transition-colors">
+            <Link to="/anime" className="label inline-flex items-center min-h-11 text-foam/80 hover:text-violet transition-colors">
               ← Night screening
             </Link>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 label text-violet mt-6">
@@ -165,7 +171,7 @@ export default function AnimeDetail() {
               <ul className="space-y-2">
                 {sections.map((s) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} className="label text-body-dark hover:text-violet transition-colors">
+                    <a href={`#${s.id}`} className="label inline-block py-1 text-body-dark hover:text-violet transition-colors">
                       {s.label}
                     </a>
                   </li>
@@ -178,7 +184,7 @@ export default function AnimeDetail() {
             {/* Mobile section chips */}
             <nav aria-label="Sections on this page" className="lg:hidden flex flex-wrap gap-x-5 gap-y-2 mb-10">
               {sections.map((s) => (
-                <a key={s.id} href={`#${s.id}`} className="label text-body-dark hover:text-violet transition-colors">
+                <a key={s.id} href={`#${s.id}`} className="label inline-flex items-center min-h-11 text-body-dark hover:text-violet transition-colors">
                   {s.label}
                 </a>
               ))}

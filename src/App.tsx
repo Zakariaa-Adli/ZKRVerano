@@ -1,15 +1,19 @@
+import { lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { PlayerProvider } from "./contexts/PlayerContext";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
-import AnimeCollection from "./pages/AnimeCollection";
-import AnimeDetail from "./pages/AnimeDetail";
-import MusicCollection from "./pages/MusicCollection";
-import MusicDetail from "./pages/MusicDetail";
-import GalleryPage from "./pages/GalleryPage";
-import FavoritesPage from "./pages/FavoritesPage";
-import AboutPage from "./pages/AboutPage";
 import NotFound from "./pages/NotFound";
+
+// Route-level code splitting: Home stays in the first load, every other
+// room loads on demand.
+const AnimeCollection = lazy(() => import("./pages/AnimeCollection"));
+const AnimeDetail = lazy(() => import("./pages/AnimeDetail"));
+const MusicCollection = lazy(() => import("./pages/MusicCollection"));
+const MusicDetail = lazy(() => import("./pages/MusicDetail"));
+const GalleryPage = lazy(() => import("./pages/GalleryPage"));
+const FavoritesPage = lazy(() => import("./pages/FavoritesPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
 
 export default function App() {
   return (

@@ -12,7 +12,10 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
  * viewer with a real focus trap, Escape / arrow keys and focus restore.
  */
 export default function GalleryPage() {
-  usePageMeta("Gallery — ZKR VERANO", "A visual archive of anime stills, wallpapers and summer photos.");
+  usePageMeta({
+    title: "Gallery — ZKR VERANO",
+    description: "A visual archive of anime stills, wallpapers and summer photos.",
+  });
   const reduced = useReducedMotion();
   const [filter, setFilter] = useState<GalleryCategory | "All">("All");
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
@@ -42,7 +45,9 @@ export default function GalleryPage() {
   const isOpen = viewerIndex !== null;
   useEffect(() => {
     if (!isOpen) return;
-    triggerRef.current = document.activeElement as HTMLElement | null;
+    if (!triggerRef.current) {
+      triggerRef.current = document.activeElement as HTMLElement | null;
+    }
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -92,6 +97,7 @@ export default function GalleryPage() {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
       triggerRef.current?.focus?.();
+      triggerRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
@@ -121,7 +127,7 @@ export default function GalleryPage() {
                   key={cat}
                   onClick={() => setFilter(cat)}
                   aria-pressed={active}
-                  className={`label relative pb-1.5 transition-colors duration-200 ${
+                  className={`label relative inline-flex items-center justify-center min-h-11 min-w-11 px-1.5 pb-1.5 transition-colors duration-200 ${
                     active ? "text-inktext" : "text-muted-light hover:text-inktext"
                   }`}
                 >
@@ -214,7 +220,7 @@ export default function GalleryPage() {
               <button
                 ref={closeRef}
                 onClick={() => setViewerIndex(null)}
-                className="label flex items-center gap-2 px-3 py-2.5 -mr-2 hover:text-printred transition-colors"
+                className="label inline-flex items-center min-h-11 gap-2 px-3 -mr-2 hover:text-printred transition-colors"
               >
                 Close
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
@@ -276,7 +282,7 @@ export default function GalleryPage() {
               {viewerItem.sourceSlug && (
                 <Link
                   to={`/anime/${viewerItem.sourceSlug}`}
-                  className="hairline-draw label text-printred shrink-0"
+                  className="hairline-draw label inline-flex items-center min-h-11 text-printred shrink-0"
                 >
                   View entry →
                 </Link>

@@ -14,7 +14,10 @@ import TiltCard from "../components/TiltCard";
 // filled with invented picks. Songs are limited to the tracks the brief
 // explicitly tags (they carry a genre), the same honest rule as before.
 export default function FavoritesPage() {
-  usePageMeta("Favorites — ZKR VERANO", "The anime and music Zakaria keeps coming back to.");
+  usePageMeta({
+    title: "Favorites — ZKR VERANO",
+    description: "The anime and music Zakaria keeps coming back to.",
+  });
   const reduced = useReducedMotion();
   const isDesktop = useIsDesktop();
   const player = usePlayer();
@@ -171,11 +174,11 @@ export default function FavoritesPage() {
               )}
             </div>
 
-            <div className="mt-8 flex items-center gap-4">
-              <Link to="/music" className="hairline-draw label text-inktext hover:text-printred transition-colors">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
+              <Link to="/music" className="hairline-draw label inline-flex items-center min-h-11 text-inktext hover:text-printred transition-colors">
                 All {TRACKS.length} tracks →
               </Link>
-              <Link to="/anime" className="hairline-draw label text-inktext hover:text-printred transition-colors">
+              <Link to="/anime" className="hairline-draw label inline-flex items-center min-h-11 text-inktext hover:text-printred transition-colors">
                 All {ANIME.length} anime →
               </Link>
             </div>
