@@ -119,12 +119,8 @@ function Record({ playing, reduced }: { playing: boolean; reduced: boolean }) {
       animate={!reduced && playing ? { rotate: 360 } : { rotate: 0 }}
       transition={playing && !reduced ? { duration: 7, ease: "linear", repeat: Infinity } : { duration: 0.4 }}
     >
-      <div className="relative w-full h-full rounded-full flex items-center justify-center bg-coral overflow-hidden">
-        {/* Center label with subtle border and depth */}
-        <div className="absolute inset-0 w-full h-full rounded-full border-2 border-coral/20 blur-sm" />
-        <img src="/logo/zkr.jpg" alt="ZKR" className="relative w-[90%] h-[90%] max-w-[120px] max-h-[120px] m-auto object-contain" />
-        {/* Subtle inner ring for depth */}
-        <div className="absolute inset-0 w-full h-full rounded-full border border-coral/10 opacity-70" />
+      <div className="absolute inset-0 m-auto w-24 h-24 md:w-28 md:h-28 rounded-full flex items-center justify-center bg-coral overflow-hidden">
+        <img src="/logo/zkr.jpg" alt="ZKR" className="w-[70%] h-[70%] object-contain" />
       </div>
     </motion.div>
   );
