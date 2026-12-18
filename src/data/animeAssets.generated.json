@@ -30,18 +30,6 @@
       "/anime/cowboy-bebop/gallery/yeh.jpg"
     ]
   },
-  "death-note": {
-    "folder": "death-note",
-    "cover": "/anime/death-note/cover.jpg",
-    "poster": "/anime/death-note/poster.jpg",
-    "gallery": []
-  },
-  "erased": {
-    "folder": "erased",
-    "cover": "/anime/erased/cover.jpg",
-    "poster": "/anime/erased/poster.jpg",
-    "gallery": []
-  },
   "evangelion": {
     "folder": "evangelion",
     "cover": "/anime/evangelion/cover.jpg",
@@ -50,12 +38,6 @@
       "/anime/evangelion/gallery/eyes.jpg",
       "/anime/evangelion/gallery/huh.jpg"
     ]
-  },
-  "frieren": {
-    "folder": "frieren",
-    "cover": "/anime/frieren/cover.jpg",
-    "poster": "/anime/frieren/poster.jpg",
-    "gallery": []
   },
   "fullmetal-alchemist": {
     "folder": "fullmetal-alchemist",
@@ -111,12 +93,6 @@
       "/anime/one-piece/gallery/king%20of%20hell.jpg",
       "/anime/one-piece/gallery/squad.jpeg"
     ]
-  },
-  "steins-gate": {
-    "folder": "steins-gate",
-    "cover": "/anime/steins-gate/cover.jpg",
-    "poster": "/anime/steins-gate/poster.jpg",
-    "gallery": []
   },
   "vinland-saga": {
     "folder": "vinland saga",

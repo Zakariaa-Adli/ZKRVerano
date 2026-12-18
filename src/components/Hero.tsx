@@ -1,16 +1,20 @@
-/*   ZKR VERANO — Cover (Home hero)
- * One full-bleed photographic cover: the beach still, graded to dusk and
- * sharpened in the image pipeline (the 9.9 MB GIF is no longer loaded).
- * Type sits at the corners like a film poster, with the five rooms listed
- * bottom-right. No blend modes, no grain overlay.
+/*
+ * ZKR VERANO — Hero
+ * Cinematic editorial hero: the footage is the full-bleed background of
+ * the entire section (parallax + a very slow Ken Burns drift, a light
+ * grade, grain, a soft top/bottom overlay and edge vignette for
+ * legibility) — never a centered card. Identity (top-left → bottom-left)
+ * and the archive nav (right, vertical-centered) float above it with the
+ * same text, type, and spacing as before.
  */
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+
 const HERO_GIF_SRC = "/hero/beach.gif";
 
-const ROOMS = [
+const SECTIONS = [
   { to: "/anime", label: "Anime", num: "02" },
   { to: "/music", label: "Music", num: "03" },
   { to: "/gallery", label: "Gallery", num: "04" },
@@ -20,109 +24,184 @@ const ROOMS = [
 
 export default function Hero() {
   const reduced = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  // Slow parallax drift — the background moves a little slower/further
+  // than the scroll itself, content stays put.
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "16%"]);
 
   return (
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-[100svh] w-full overflow-hidden bg-ink text-foam"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-[#0a0a0a]"
     >
-      {/* Background still — parallax layer + slow Ken Burns layer */}
-      <motion.div style={reduced ? undefined : { y: bgY }} className="absolute inset-0">
-        <div className="absolute inset-0 animate-hero-kenburns">
+      {/* ============================================================
+          BACKGROUND — full-bleed footage, never a framed/centered card
+          ============================================================ */}
+      <motion.div
+        style={reduced ? undefined : { y: bgY }}
+        className="absolute inset-0"
+      >
+        {/* Ken Burns wrapper — separate element from the parallax layer
+            above so the two transforms don't fight each other. Extremely
+            slow and subtle; prefers-reduced-motion disables it globally. */}
+        <div className="absolute inset-[-4%] animate-hero-kenburns">
           <img
             src={HERO_GIF_SRC}
             alt=""
             aria-hidden="true"
-            decoding="async"
-            className="w-full h-full object-cover object-[center_38%] max-w-full max-h-full min-w-0 [filter:contrast(1.05)_saturate(0.92)_brightness(0.96)_sepia(0.04)]"
+            className="w-full h-full object-cover object-[center_38%] [filter:contrast(1.05)_saturate(0.92)_brightness(0.96)_sepia(0.04)]"
           />
         </div>
 
-        {/* Dusk grade: ink top and bottom, a quiet sun-warm glow low right. */}
+        {/* Very subtle film grain */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none opacity-[0.045] mix-blend-overlay"
           style={{
-            background:
-              "radial-gradient(60% 50% at 78% 78%, rgba(255,180,84,0.20) 0%, rgba(255,180,84,0) 70%), linear-gradient(180deg, rgba(11,15,20,0.72) 0%, rgba(11,15,20,0.16) 32%, rgba(11,15,20,0.28) 58%, rgba(11,15,20,0.94) 100%)",
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E\")",
           }}
         />
       </motion.div>
 
-      <div className="relative z-10 shell min-h-[100svh] flex flex-col justify-between pt-28 pb-12 md:pb-16">
-        {/* Top corner: who and when */}
-        <div className="flex items-start justify-between gap-6">
-          <motion.p
-            initial={reduced ? undefined : { opacity: 0, y: -8 }}
-            animate={reduced ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="label text-foam/85 leading-relaxed"
-          >
-            A personal archive
-            <br />
-            of summer
-          </motion.p>
-          <span className="label text-foam/70">2026</span>
-        </div>
+      {/* Dark gradient overlay — keeps the floating text readable at the
+          top and bottom edges without flattening the middle of the frame */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.12) 26%, rgba(0,0,0,0.16) 68%, rgba(0,0,0,0.48) 100%)",
+        }}
+      />
 
-        <div className="grid md:grid-cols-12 gap-10 md:gap-6 items-end">
-          {/* Bottom-left: the wordmark */}
-          <div className="md:col-span-8">
-            <motion.h1
-              initial={reduced ? undefined : { opacity: 0, y: 28 }}
-              animate={reduced ? undefined : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-              className="select-none"
-            >
-              <span className="block display italic text-[27vw] md:text-[13vw] leading-[0.78] -ml-[0.03em]">
-                ZKR
-              </span>
-              <span className="flex items-center gap-4 md:gap-6 mt-5 md:mt-7">
-                <span className="label text-foam tracking-[0.5em]">VERANO</span>
-                <span className="h-px flex-1 max-w-[220px] bg-cyan/70" aria-hidden="true" />
-              </span>
-            </motion.h1>
-            <p className="display italic text-lg md:text-2xl text-foam/85 mt-5 max-w-md">
-              The things I watched, listened to, and wanted to keep.
+      {/* Soft edge vignette */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{ boxShadow: "inset 0 0 18vw 3vw rgba(0,0,0,0.45)" }}
+      />
+
+      {/* ============================================================
+          CONTENT — floats above the background
+          ============================================================ */}
+      {/* Desktop: identity top-left → bottom-left, nav vertical-centered right */}
+      <div className="hidden md:block relative h-full min-h-[100svh]">
+        <div className="absolute top-16 left-0 lg:pl-14 xl:pl-20">
+          <span className="editorial-label text-[var(--color-warm-white)]/70 block mb-2">
+            2026
+          </span>
+          <div className="border-l border-[var(--color-warm-white)]/20 pl-4 mt-6">
+            <p className="editorial-label text-[var(--color-warm-white)]/80 leading-relaxed max-w-[120px]">
+              A PERSONAL
+              <br />
+              ARCHIVE OF
+              <br />
+              SUMMER
             </p>
           </div>
-
-          {/* Bottom-right: the rooms */}
-          <motion.nav
-            aria-label="Rooms in the archive"
-            initial={reduced ? undefined : { opacity: 0, x: 16 }}
-            animate={reduced ? undefined : { opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
-            className="md:col-span-4 md:justify-self-end w-full md:max-w-[260px]"
-          >
-            <p className="label text-foam/65 mb-3">The rooms</p>
-            <ul>
-              {ROOMS.map((room) => (
-                <li key={room.to}>
-                  <Link
-                    to={room.to}
-                    className="group flex items-baseline gap-4 py-1.5 md:py-2 border-b border-white/10 last:border-b-0"
-                  >
-                    <span className="label text-foam/55 w-6 shrink-0 tabular group-hover:text-cyan transition-colors">
-                      {room.num}
-                    </span>
-                    <span className="display text-[1.65rem] md:text-[1.8rem] leading-tight flex-1 transition-all duration-300 ease-[var(--ease-out)] group-hover:text-cyan group-hover:translate-x-1">
-                      {room.label}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.nav>
         </div>
+
+        <motion.div
+          initial={reduced ? undefined : { opacity: 0, y: 30 }}
+          animate={reduced ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+          className="absolute bottom-16 left-0 lg:pl-14 xl:pl-20"
+        >
+          <h1 className="editorial-display text-[10vw] xl:text-[7.5vw] leading-[0.85] text-[var(--color-warm-white)] select-none">
+            ZKR
+          </h1>
+          <p className="editorial-label text-[var(--color-warm-white)]/80 mt-4">VERANO</p>
+        </motion.div>
+
+        <nav
+          aria-label="Archive sections"
+          className="absolute top-1/2 right-0 -translate-y-1/2 lg:pr-14 xl:pr-20"
+        >
+          <ul className="space-y-8">
+            {SECTIONS.map((item, i) => (
+              <motion.li
+                key={item.to}
+                initial={reduced ? undefined : { opacity: 0, x: 20 }}
+                animate={reduced ? undefined : { opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.6 + i * 0.1 }}
+              >
+                <Link
+                  to={item.to}
+                  className="group/link hairline-draw flex items-baseline gap-4 w-fit pb-1 text-[var(--color-warm-white)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:translate-x-1"
+                >
+                  <span className="editorial-label text-[var(--color-warm-white)]/50">
+                    {item.num}
+                  </span>
+                  <span className="editorial-display text-[1.4rem] xl:text-[1.7rem] text-[var(--color-warm-white)]/70 opacity-90 group-hover/link:opacity-100 transition-all duration-500">
+                    {item.label}
+                  </span>
+                </Link>
+              </motion.li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      {/* Mobile: same stacked content flow as before, just no more framed
+          image block in the middle — the footage is now the section's
+          own background, showing through behind everything. */}
+      <div className="md:hidden relative min-h-[100svh] flex flex-col px-6 py-24">
+        <div className="mb-8">
+          <span className="editorial-label text-[var(--color-warm-white)]/70 block mb-2">
+            2026
+          </span>
+          <div className="border-l border-[var(--color-warm-white)]/20 pl-4">
+            <p className="editorial-label text-[var(--color-warm-white)]/80 leading-relaxed text-xs">
+              A PERSONAL
+              <br />
+              ARCHIVE OF
+              <br />
+              SUMMER
+            </p>
+          </div>
+        </div>
+
+        <nav aria-label="Archive sections" className="my-auto">
+          <ul className="space-y-5">
+            {SECTIONS.map((item, i) => (
+              <motion.li
+                key={item.to}
+                initial={reduced ? undefined : { opacity: 0, x: 16 }}
+                animate={reduced ? undefined : { opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 0.5 + i * 0.08 }}
+              >
+                <Link to={item.to} className="group flex items-center gap-3">
+                  <span className="editorial-label text-[var(--color-warm-white)]/50 text-xs">
+                    {item.num}
+                  </span>
+                  <span className="editorial-display text-lg text-[var(--color-warm-white)]/80 transition-all duration-500">
+                    {item.label}
+                  </span>
+                  <span className="w-0 group-hover:w-6 h-px bg-[var(--color-warm-white)] transition-all duration-500" />
+                </Link>
+              </motion.li>
+            ))}
+          </ul>
+        </nav>
+
+        <motion.div
+          initial={reduced ? undefined : { opacity: 0, y: 30 }}
+          animate={reduced ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+          className="mt-auto pb-8"
+        >
+          <h1 className="editorial-display text-[22vw] leading-[0.85] text-[var(--color-warm-white)] select-none">
+            ZKR
+          </h1>
+          <p className="editorial-label text-[var(--color-warm-white)]/80 mt-2">VERANO</p>
+        </motion.div>
       </div>
     </section>
   );

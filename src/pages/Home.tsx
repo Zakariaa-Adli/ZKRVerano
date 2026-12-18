@@ -8,10 +8,10 @@ import ClosingIndex from "../components/ClosingIndex";
 import { usePageMeta } from "../hooks/usePageMeta";
 
 export default function Home() {
-  usePageMeta({
-    title: "ZKR VERANO — A Personal Summer Archive",
-    description: "A personal archive of anime, music, and summer memories — collected by Zakaria.",
-  });
+  usePageMeta(
+    "ZKR VERANO — A Personal Summer Archive",
+    "A personal archive of anime, music, and summer memories — collected by Zakaria."
+  );
   return (
     <>
       <Hero />

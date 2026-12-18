@@ -1,77 +1,67 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ANIME } from "../data/anime";
 import { TRACKS } from "../data/music";
 import { GALLERY_ITEMS } from "../lib/content";
+import NumberTicker from "./NumberTicker";
 
-const POSTCARDS = [
-  {
-    n: "04",
-    to: "/gallery",
-    label: "Contact sheet",
-    title: "Visual archive",
-    meta: `${GALLERY_ITEMS.length} frames`,
-    note: "Anime, wallpapers and summer, printed as one sheet.",
-  },
-  {
-    n: "05",
-    to: "/favorites",
-    label: "Keepsake",
-    title: "My picks",
-    meta: "what I return to",
-    note: "Not a ranking. The anime and songs I keep coming back to.",
-  },
-  {
-    n: "06",
-    to: "/about",
-    label: "The letter",
-    title: "Who keeps this",
-    meta: "about",
-    note: "A short note on what ZKR Verano is, and why it exists.",
-  },
-];
+const LOGO_SRC = "/logo/zkr.jpg";
 
 /**
- * Home — daylight rooms teaser. A paper band that shifts the whole page
- * from the dark spine into the light rooms, with three editorial doors
- * and the archive totals set in serif.
+ * A third, distinct composition for the section that closes Home — three
+ * asymmetric columns of pure typography, no cards, no glass, no image
+ * grid. Gallery/Favorites/About get one shared, quiet moment instead of
+ * three more repeated boxes.
  */
 export default function ClosingIndex() {
+  const [logoOk, setLogoOk] = useState(true);
+
   return (
-    <section aria-label="The daylight rooms" className="room-paper relative bg-paper text-inktext">
-      <div className="shell py-24 md:py-32">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-inktext/15 pb-8 mb-4">
-          <div>
-            <span className="label text-printred block mb-2">The daylight rooms</span>
-            <h2 className="display italic text-[11vw] md:text-[4.2vw] leading-[0.95]">
-              Turn the page
-            </h2>
-          </div>
-          <p className="display text-xl md:text-2xl text-muted-light max-w-sm">
-            {ANIME.length} stories, {TRACKS.length} songs, {GALLERY_ITEMS.length} frames — and one letter.
+    <section className="relative px-6 md:px-12 py-24 md:py-36 border-t border-[var(--foam)]/10">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-14 md:gap-10">
+        <div>
+          <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--ocean)] block mb-4">
+            GALLERY
+          </span>
+          <p className="font-display italic text-2xl md:text-3xl text-[var(--foam)] mb-6 leading-tight">
+            {GALLERY_ITEMS.length > 0 ? "A growing visual archive." : "Ready when there's something to show."}
           </p>
+          <Link to="/gallery" className="underline-draw font-mono text-[10px] tracking-[0.2em] text-[var(--foam-dim)] hover:text-[var(--ocean)]">
+            OPEN GALLERY →
+          </Link>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-x-10">
-          {POSTCARDS.map((p) => (
-            <Link
-              key={p.to}
-              to={p.to}
-              className="group block py-9 border-b border-inktext/15"
-            >
-              <div className="flex items-baseline justify-between mb-5">
-                <span className="label text-printred">{p.n}</span>
-                <span className="label text-muted-light">{p.meta}</span>
-              </div>
-              <span className="label text-muted-light block mb-1">{p.label}</span>
-              <span className="block display italic text-4xl md:text-[2.6rem] leading-none transition-colors duration-300 group-hover:text-printred">
-                {p.title}
-              </span>
-              <p className="text-[15px] text-muted-light leading-relaxed mt-4 max-w-xs">{p.note}</p>
-              <span className="inline-block mt-5 label text-printred">
-                <span className="hairline-draw">Step in</span> →
-              </span>
+        <div className="md:pt-10">
+          <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--coral)] block mb-4">
+            FAVORITES
+          </span>
+          <p className="font-mono text-sm text-[var(--foam-dim)] mb-6">
+            <NumberTicker value={ANIME.length} className="text-[var(--foam)] font-display italic text-2xl" /> anime ·{" "}
+            <NumberTicker value={TRACKS.length} className="text-[var(--foam)] font-display italic text-2xl" /> songs
+          </p>
+          <Link to="/favorites" className="underline-draw font-mono text-[10px] tracking-[0.2em] text-[var(--foam-dim)] hover:text-[var(--coral)]">
+            SEE PICKS →
+          </Link>
+        </div>
+
+        <div className="md:pt-20 flex items-start gap-4">
+          {logoOk && (
+            <img
+              src={LOGO_SRC}
+              alt="ZKR"
+              onError={() => setLogoOk(false)}
+              className="w-10 h-10 rounded-full object-cover ring-1 ring-[var(--foam)]/15 shrink-0"
+            />
+          )}
+          <div>
+            <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--gold)] block mb-3">ABOUT</span>
+            <p className="text-sm text-[var(--foam-dim)] leading-relaxed mb-4">
+              A personal archive of the things I watched, listened to, and wanted to remember.
+            </p>
+            <Link to="/about" className="underline-draw font-mono text-[10px] tracking-[0.2em] text-[var(--foam-dim)] hover:text-[var(--foam)]">
+              MORE ABOUT →
             </Link>
-          ))}
+          </div>
         </div>
       </div>
     </section>
