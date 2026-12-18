@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>/</loc>
-  </url>
+  <url><loc>/</loc></url>
+  <url><loc>/anime</loc></url>
+  <url><loc>/music</loc></url>
+  <url><loc>/gallery</loc></url>
+  <url><loc>/favorites</loc></url>
+  <url><loc>/about</loc></url>
 </urlset>

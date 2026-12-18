@@ -1,19 +1,19 @@
 // Build-time content registry.
 //
-// Two different discovery mechanisms are used here, deliberately:
+// Two discovery mechanisms are used here, deliberately:
 //
-// 1. `import.meta.glob` for anything under src/assets/gallery/ — Vite can
-//    statically walk its own module graph, so files there are picked up
-//    automatically. (Every glob pattern below is a literal string — Vite
-//    parses these calls statically and rejects template/dynamic patterns.)
-//
+// 1. `import.meta.glob` for anything under src/assets/gallery/.
 // 2. A generated JSON manifest (`animeAssets.generated.json`) for anything
-//    under /public/anime/ — Vite's glob only sees src/, never /public, so
-//    a plain Node fs scan (scripts/generate-anime-manifest.mjs, wired into
-//    vite.config.ts) produces this file at build/dev time instead. See
-//    that script for how folders are discovered and slugged.
+//    under /public/anime/ — built by scripts/generate-anime-manifest.mjs,
+//    wired into vite.config.ts.
+// 3. A generated optimized-image manifest (`optAssets.generated.json`) —
+//    built by scripts/optimize-images.mjs. It maps each original asset to
+//    its enhanced WebP (and AVIF where generated) derivatives under
+//    /public/opt. When an entry is missing, pages fall back to the
+//    original file, so the app never breaks on a missing derivative.
 
 import animeManifest from "../data/animeAssets.generated.json";
+import optManifest from "../data/optAssets.generated.json";
 import { ANIME } from "../data/anime";
 
 type AnimeAssetEntry = {
@@ -23,7 +23,32 @@ type AnimeAssetEntry = {
   gallery: string[];
 };
 
+export type ImageAsset = {
+  src: string;
+  srcSet?: string;
+  width?: number;
+  height?: number;
+  avifSrc?: string;
+  avifSrcSet?: string;
+};
+
+type OptGalleryEntry = ImageAsset & { original: string };
+
+type OptAnimeEntry = {
+  poster: ImageAsset | null;
+  cover: ImageAsset | null;
+  gallery: OptGalleryEntry[];
+};
+
+type OptManifest = {
+  anime: Record<string, OptAnimeEntry>;
+  hero: (ImageAsset & { avifSrcSet?: string }) | null;
+};
+
 const MANIFEST = animeManifest as Record<string, AnimeAssetEntry>;
+const OPT = optManifest as unknown as OptManifest;
+
+export const HERO_IMAGE: ImageAsset = OPT.hero ?? { src: "/hero/beach.gif" };
 
 export function getAnimePoster(slug: string): string | undefined {
   return MANIFEST[slug]?.poster ?? undefined;
@@ -35,6 +60,37 @@ export function getAnimeCover(slug: string): string | undefined {
 
 export function getAnimeGallery(slug: string): string[] {
   return MANIFEST[slug]?.gallery ?? [];
+}
+
+/** Optimized poster + srcset for an anime, with a safe original fallback. */
+export function getPosterAsset(slug: string): ImageAsset | undefined {
+  const opt = OPT.anime[slug]?.poster;
+  if (opt) return opt;
+  const original = getAnimePoster(slug);
+  return original ? { src: original } : undefined;
+}
+
+/** Optimized cover/background + srcset (and AVIF where available). */
+export function getCoverAsset(slug: string): ImageAsset | undefined {
+  const opt = OPT.anime[slug]?.cover;
+  if (opt) return opt;
+  const original = getAnimeCover(slug);
+  return original ? { src: original } : undefined;
+}
+
+/** Optimized gallery images, in the same order as the original manifest. */
+export function getGalleryAssets(slug: string): ImageAsset[] {
+  const opt = OPT.anime[slug]?.gallery ?? [];
+  if (opt.length > 0) return opt;
+  return getAnimeGallery(slug).map((src) => ({ src }));
+}
+
+// Flat lookup: original gallery URL → optimized asset (used by Gallery).
+const OPT_GALLERY_BY_ORIGINAL = new Map<string, ImageAsset>();
+for (const entry of Object.values(OPT.anime)) {
+  for (const item of entry.gallery) {
+    OPT_GALLERY_BY_ORIGINAL.set(item.original, item);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -56,6 +112,7 @@ export type GalleryItem = {
   category: GalleryCategory;
   src: string;
   alt: string;
+  asset?: ImageAsset;
   /** set only for images sourced from an anime's own gallery — lets the
    *  Gallery page link back to where the image actually belongs */
   sourceSlug?: string;
@@ -86,6 +143,7 @@ const animeGalleryItems: GalleryItem[] = Object.entries(MANIFEST).flatMap(([slug
     category: "Anime" as GalleryCategory,
     src,
     alt: `${title} — gallery image`,
+    asset: OPT_GALLERY_BY_ORIGINAL.get(src),
     sourceSlug: slug,
     sourceTitle: title,
   }));

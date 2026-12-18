@@ -2,122 +2,184 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ANIME } from "../data/anime";
 import { TRACKS } from "../data/music";
-import { getAnimeCover } from "../lib/content";
+import { getCoverAsset, getPosterAsset } from "../lib/content";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useIsDesktop } from "../hooks/useIsDesktop";
 import { usePlayer } from "../contexts/usePlayer";
 import TiltCard from "../components/TiltCard";
 
-// Only categories with real, provided data are shown. Openings, endings,
-// and character favorites aren't in the brief yet, so they're intentionally
-// left out rather than filled with invented picks.
+// Only real, provided data is shown. Openings, endings and character
+// favorites are not in the brief, so they stay out rather than being
+// filled with invented picks. Songs are limited to the tracks the brief
+// explicitly tags (they carry a genre), the same honest rule as before.
 export default function FavoritesPage() {
   usePageMeta("Favorites — ZKR VERANO", "The anime and music Zakaria keeps coming back to.");
   const reduced = useReducedMotion();
   const isDesktop = useIsDesktop();
   const player = usePlayer();
   const watchedAnime = ANIME.filter((a) => a.status === "WATCHED");
-  const namedArtists = TRACKS.filter((t) => t.genre);
+  const taggedTracks = TRACKS.filter((t) => t.genre);
 
   return (
-    <section className="relative px-6 md:px-12 pt-40 pb-32 bg-[var(--ink)] min-h-[80svh] overflow-hidden">
-      <div className="mb-8 border-b border-[var(--foam)]/10 pb-8">
-        <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--coral)]">05 — ARCHIVE</span>
-        <h1 className="font-display italic text-[13vw] md:text-[5vw] leading-[0.9] text-[var(--foam)] mt-3">
-          My picks
-        </h1>
-        <p className="font-mono text-[11px] tracking-[0.1em] text-[var(--foam-dim)] mt-5 max-w-md normal-case">
-          Not a ranking — just what I keep coming back to.
-        </p>
-      </div>
+    <section className="room-paper relative bg-cream text-inktext min-h-[80svh] overflow-hidden pt-32 md:pt-40 pb-24 md:pb-32">
+      <div className="shell">
+        {/* Header */}
+        <div className="relative grid md:grid-cols-12 gap-6 items-end pb-8 md:pb-10 border-b border-inktext/15">
+          <div className="md:col-span-8">
+            <span className="label text-printred block mb-4">05 — Keepsake</span>
+            <h1 className="display italic text-[17vw] md:text-[7.4vw] leading-[0.88]">My picks</h1>
+          </div>
+          <div className="md:col-span-4 md:text-right lg:pr-36">
+            <p className="display text-2xl md:text-[1.7rem] leading-snug text-muted-light">
+              Not a ranking — just what I keep coming back to.
+            </p>
+          </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16">
-        <div>
-          <h2 className="font-mono text-[10px] tracking-[0.3em] text-[var(--foam-faint)] mt-14 mb-2 pb-4 border-b border-[var(--foam)]/10">
-            FAVORITE ANIME
-          </h2>
-          <ul role="list">
-            {watchedAnime.map((a, i) => {
-              const cover = getAnimeCover(a.slug);
-              return (
-                <motion.li
-                  key={a.slug}
-                  className="border-b border-[var(--foam)]/10"
-                  initial={reduced ? undefined : { opacity: 0, x: -12 }}
-                  whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.6 }}
-                  transition={{ duration: 0.5, delay: (i % 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <Link to={`/anime/${a.slug}`} className="group flex items-center gap-5 py-4">
-                    <span className="font-mono text-[10px] w-6 shrink-0 text-[var(--foam-faint)] group-hover:text-[var(--coral)] transition-colors">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="underline-draw font-display italic text-[6.5vw] md:text-[2vw] leading-tight text-[var(--foam)] group-hover:text-[var(--coral)] transition-colors flex-1 min-w-0">
-                      {a.title}
-                    </span>
-                    {/* the cover stays hidden until you linger — a private
-                        collection you page through, not a poster wall
-                        thrown up front */}
-                    {cover && isDesktop && (
-                      <div
-                        aria-hidden="true"
-                        className="shrink-0 w-0 opacity-0 overflow-hidden group-hover:w-16 group-hover:opacity-100 transition-all duration-500 ease-out"
-                      >
-                        <TiltCard className="w-16 aspect-[3/4] rounded-sm overflow-hidden" max={8}>
-                          <img src={cover} alt="" className="w-full h-full object-cover" />
-                        </TiltCard>
-                      </div>
-                    )}
-                  </Link>
-                </motion.li>
-              );
-            })}
-          </ul>
+          {/* Stamp seal */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:flex absolute right-0 -top-6 w-28 h-28 rounded-full border-2 border-printred/70 text-printred items-center justify-center text-center rotate-[9deg] select-none"
+          >
+            <div>
+              <p className="label leading-tight text-[0.6875rem]">ZKR</p>
+              <p className="display italic text-lg leading-none">keepsake</p>
+              <p className="label leading-tight text-[0.625rem] mt-0.5">2026</p>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-16 md:mt-0">
-          <h2 className="font-mono text-[10px] tracking-[0.3em] text-[var(--foam-faint)] mt-14 mb-2 pb-4 border-b border-[var(--foam)]/10">
-            SONGS I KEEP PLAYING
-          </h2>
-          <ul role="list">
-            {namedArtists.map((t, i) => {
-              const isActive = player.track?.slug === t.slug;
-              const playing = isActive && player.isPlaying;
-              return (
-                <motion.li
-                  key={t.slug}
-                  className="border-b border-[var(--foam)]/10"
-                  initial={reduced ? undefined : { opacity: 0, x: -12 }}
-                  whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.6 }}
-                  transition={{ duration: 0.5, delay: (i % 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <button
-                    onClick={() => player.play(t.slug)}
-                    className="group w-full flex items-center gap-5 py-4 text-left"
-                    aria-label={playing ? `Pause ${t.title}` : `Play ${t.title}`}
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 pt-12 md:pt-16">
+          {/* Anime */}
+          <div className="lg:col-span-6">
+            <h2 className="label text-printred pb-4 mb-1 border-b-2 border-inktext/80">
+              Anime I return to
+            </h2>
+            <ul role="list">
+              {watchedAnime.map((a, i) => {
+                const cover = getCoverAsset(a.slug) ?? getPosterAsset(a.slug);
+                return (
+                  <motion.li
+                    key={a.slug}
+                    initial={reduced ? undefined : { opacity: 0, x: -12 }}
+                    whileInView={reduced ? undefined : { opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.45, delay: (i % 8) * 0.03, ease: [0.23, 1, 0.32, 1] }}
+                    className="border-b border-inktext/12"
                   >
-                    <span
-                      className="font-mono text-[10px] w-6 shrink-0 transition-colors"
-                      style={{ color: isActive ? "var(--coral)" : "var(--foam-faint)" }}
-                    >
-                      {playing ? "II" : "▶"}
-                    </span>
-                    <span
-                      className="underline-draw font-display italic text-[6.5vw] md:text-[2vw] leading-tight transition-colors flex-1 min-w-0"
-                      style={{ color: isActive ? "var(--coral)" : "var(--foam)" }}
-                    >
-                      {t.title}
-                      <span className="font-mono text-[10px] tracking-[0.15em] text-[var(--foam-dim)] ml-3 not-italic">
-                        {t.artist.toUpperCase()}
+                    <Link to={`/anime/${a.slug}`} className="group flex items-center gap-4 py-3.5">
+                      <span className="label text-printred w-6 shrink-0 tabular transition-transform duration-300 group-hover:-translate-y-0.5">
+                        {String(i + 1).padStart(2, "0")}
                       </span>
-                    </span>
-                  </button>
-                </motion.li>
-              );
-            })}
-          </ul>
+                      <span className="display italic text-[1.65rem] md:text-[2rem] leading-tight flex-1 min-w-0 truncate transition-colors duration-300 group-hover:text-printred">
+                        {a.title}
+                      </span>
+                      {cover && isDesktop && (
+                        <span
+                          aria-hidden="true"
+                          className="shrink-0 w-0 opacity-0 overflow-hidden transition-all duration-300 ease-out group-hover:w-14 group-hover:opacity-100"
+                        >
+                          <TiltCard className="w-14 aspect-[2/3] overflow-hidden plate" max={8}>
+                            <img
+                              src={cover.src}
+                              srcSet={cover.srcSet}
+                              sizes="56px"
+                              alt=""
+                              loading="lazy"
+                              className="w-full h-full object-cover"
+                            />
+                          </TiltCard>
+                        </span>
+                      )}
+                    </Link>
+                  </motion.li>
+                );
+              })}
+            </ul>
+          </div>
+
+          {/* Songs */}
+          <div className="lg:col-span-5 lg:col-start-8">
+            <div className="bg-paper border border-inktext/12 p-6 md:p-8">
+              <h2 className="label text-printred pb-4 mb-1 border-b-2 border-inktext/80">
+                Songs I keep playing
+              </h2>
+              <ul role="list">
+                {taggedTracks.map((t, i) => {
+                  const active = player.track?.slug === t.slug;
+                  const playing = active && player.isPlaying;
+                  return (
+                    <motion.li
+                      key={t.slug}
+                      initial={reduced ? undefined : { opacity: 0, y: 10 }}
+                      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.5 }}
+                      transition={{ duration: 0.45, delay: 0.1 + i * 0.06, ease: [0.23, 1, 0.32, 1] }}
+                      className="border-b border-inktext/12 last:border-b-0"
+                    >
+                      <button
+                        onClick={() => player.play(t.slug)}
+                        className="group w-full flex items-center gap-4 py-4 text-left"
+                        aria-label={playing ? `Pause ${t.title}` : `Play ${t.title}`}
+                      >
+                        <span
+                          className={`shrink-0 w-11 h-11 rounded-full border flex items-center justify-center transition-colors ${
+                            active
+                              ? "border-coral bg-coral text-paper"
+                              : "border-inktext/25 text-inktext group-hover:border-coral group-hover:text-coral"
+                          }`}
+                        >
+                          {playing ? (
+                            <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                              <rect x="2" y="1" width="3.5" height="12" rx="0.8" />
+                              <rect x="8.5" y="1" width="3.5" height="12" rx="0.8" />
+                            </svg>
+                          ) : (
+                            <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                              <path d="M3 1.5L12 7L3 12.5V1.5Z" />
+                            </svg>
+                          )}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span
+                            className={`block font-sans font-semibold text-lg leading-tight truncate transition-colors ${
+                              active ? "text-coral" : "group-hover:text-coral"
+                            }`}
+                          >
+                            {t.title}
+                          </span>
+                          <span className="label text-muted-light mt-1 block truncate">
+                            {t.artist !== "—" ? t.artist : "Unknown artist"}
+                            {t.genre ? ` — ${t.genre}` : ""}
+                          </span>
+                        </span>
+                      </button>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+
+              {taggedTracks.length > 0 && (
+                <p className="text-[13px] leading-relaxed text-muted-light mt-5">
+                  These are the tracks in the archive whose artist and genre are confirmed. The rest of
+                  the{" "}
+                  <Link to="/music" className="underline underline-offset-2 hover:text-printred">
+                    full tracklist
+                  </Link>{" "}
+                  is on the music page.
+                </p>
+              )}
+            </div>
+
+            <div className="mt-8 flex items-center gap-4">
+              <Link to="/music" className="hairline-draw label text-inktext hover:text-printred transition-colors">
+                All {TRACKS.length} tracks →
+              </Link>
+              <Link to="/anime" className="hairline-draw label text-inktext hover:text-printred transition-colors">
+                All {ANIME.length} anime →
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -917,6 +917,287 @@ export const ENCYCLOPEDIA: Record<string, EncyclopediaEntry> = {
         "Thorfinn Karlsefni, reimagined with an entirely fictional backstory.",
     ],
   },
+
+  frieren: {
+    synopsis:
+      "After the party of heroes defeats the Demon King, the world settles " +
+      "into peace and the group drifts apart. Frieren, an elf mage for whom " +
+      "a decade is a passing moment, only begins to understand what her " +
+      "human companions meant to her after they are gone — and sets out on a " +
+      "quieter journey to learn how short-lived people live and love.",
+    production: {
+      studio: "Madhouse",
+      director: "Keiichirō Saitō",
+      source: "Manga by Kanehito Yamada and Tsukasa Abe, serialized in Weekly Shōnen Sunday (Shogakukan) since 2020",
+      run: "2023–present (Season 1: 28 episodes)",
+    },
+    worldBuilding:
+      "A post-victory fantasy world still dotted with dungeons, old shrines " +
+      "and ordinary towns. The story moves slowly across decades, so places " +
+      "and people recede or grow around a protagonist who barely ages.",
+    legacy:
+      "Acclaimed for its calm pacing and its focus on memory and grief inside " +
+      "a classic fantasy setting; its first season won several international " +
+      "awards and became one of the most widely discussed anime of the 2020s.",
+    themes:
+      "Time, memory and the value of ordinary days. The series asks how a " +
+      "long-lived person can truly know someone whose whole life fits inside " +
+      "one of her journeys, and treats the effort to pay attention as the " +
+      "heart of the story.",
+    symbolism:
+      "Swords, grimoires and keepsakes collect on Frieren's journey as small " +
+      "physical records of people she barely knew the first time around; " +
+      "the act of carrying these objects forward mirrors the story's idea of " +
+      "grief as slow, deliberate remembrance.",
+    philosophy:
+      "A gentle meditation on finitude — mortality is what gives human " +
+      "choices their weight, and the series treats learning to appreciate " +
+      "that as a form of growth rather than a source of despair.",
+    characterPsychology:
+      "Frieren's detachment is not coldness but the natural tempo of a life " +
+      "measured in centuries; her arc is about developing the habits of " +
+      "attention that mortals learn by necessity.",
+    moralConflicts:
+      "The story repeatedly contrasts the value of power with the value of " +
+      "kindness, and asks whether a demon can be understood through human " +
+      "allegory at all — the answer it offers is deliberately uneasy.",
+    hiddenMeanings:
+      "The recurring image of a journey viewed end-to-end — the hero's " +
+      "party retracing its own footsteps — quietly frames memory as the real " +
+      "adventure the story is about.",
+    memorableScenes:
+      "The funeral that opens the story, and the slow sequence of quiet " +
+      "encounters in its wake, are widely cited as the moment the series " +
+      "makes its real premise clear without a single raised voice.",
+    funFacts: [
+      "Adapted from Kanehito Yamada and Tsukasa Abe's manga, which began " +
+        "serialization in 2020 and is still ongoing.",
+      "The anime's first season covered 28 episodes and ended on an arc " +
+        "that remains one of the series' most acclaimed.",
+      "Frieren's design draws on classic elf imagery, but her love of " +
+        "collecting mundane spells is the characterization fans most often cite.",
+      "The series' score was composed by Evan Call, known for his orchestral " +
+        "work on other high-profile anime productions.",
+      "It won Anime of the Year at the 2024 Crunchyroll Anime Awards.",
+    ],
+    references: [
+      "Draws on the wider fantasy tradition of post-quest storytelling, " +
+        "where the interesting question is what heroes do after the war ends.",
+      "Its use of the demon as a fundamentally alien intelligence echoes " +
+        "classic mythological and folkloric treatments of spirits rather than " +
+        "modern monster-of-the-week conventions.",
+    ],
+  },
+
+  "death-note": {
+    synopsis:
+      "A high-school student at the top of his country finds a notebook that " +
+      "kills anyone whose name is written in it. With a death god as witness, " +
+      "he sets out to punish criminals and build a perfect world — attracting " +
+      "the attention of a world-famous detective who refuses to accept a " +
+      "world where no one gets away with murder.",
+    production: {
+      studio: "Madhouse",
+      director: "Tetsurō Araki",
+      source: "Manga by Tsugumi Ohba and Takeshi Obata, serialized in Weekly Shōnen Jump, 2003–2006",
+      run: "2006–2007 (37 episodes)",
+    },
+    worldBuilding:
+      "Largely contemporary Japan, with a matter-of-fact supernatural premise: " +
+      "shinigami, the death gods, and their notebooks. The story stays " +
+      "grounded in police procedure, surveillance and media panic.",
+    legacy:
+      "One of the most widely watched and parodied psychological thrillers " +
+      "in anime, noted for turning a simple premise into a long duel of " +
+      "deduction; it also provoked real discussion about censorship and the " +
+      "ethics of vigilante justice.",
+    themes:
+      "Power without accountability and the seduction of certainty. The " +
+      "series treats the idea of deciding who deserves to live as a question " +
+      "that corrupts the person asking it, even when his first intentions " +
+      "seem reasonable.",
+    symbolism:
+      "The notebook is the story's central symbol: an ordinary, pocket-sized " +
+      "object that turns judgment into a routine written act. Apples and the " +
+      "shinigami's realm recur as quiet reminders of the cost attached to it.",
+    philosophy:
+      "A thought experiment on justice, consequentialism and the threat of " +
+      "a self-appointed moral authority — the show rarely lets either side " +
+      "claim a clean answer.",
+    characterPsychology:
+      "Light's brilliance is inseparable from his boredom and his resentment " +
+      "of a world he believes is beneath him; the story is honest about how " +
+      "small that first temptation is and how far it travels.",
+    moralConflicts:
+      "The core conflict sets two people who are each convinced they serve " +
+      "the greater good against each other, and asks whether a better world " +
+      "built on fear deserves the name at all.",
+    hiddenMeanings:
+      "The two central characters are deliberately mirrored — both brilliant, " +
+      "both theatrical, both deeply invested in winning — so that the chase " +
+      "reads as a battle between two versions of the same hunger.",
+    memorableScenes:
+      "The quiet, almost domestic duel of note-passing and potato-chip-level " +
+      "planning in the early episodes is still the series' best example of " +
+      "turning small gestures into high suspense.",
+    funFacts: [
+      "The manga ran in Weekly Shōnen Jump from 2003 to 2006 and is collected " +
+        "in 12 volumes.",
+      "The anime is frequently credited with bringing a new wave of " +
+        "international viewers to psychological thriller anime.",
+      "The series' creators, writer Tsugumi Ohba and artist Takeshi Obata, " +
+        "later collaborated again on the manga Bakuman. and Platinum End.",
+      "The story inspired a live-action Japanese film series and later a " +
+        "stage adaptation.",
+      "The death note's rules are introduced so carefully that a dedicated " +
+        "fan community still debates the loopholes.",
+    ],
+    references: [
+      "Its detective-versus-genius structure is often compared to classic " +
+        "locked-room mysteries and cat-and-mouse crime fiction.",
+      "The shinigami are modeled loosely on Western images of the Grim " +
+        "Reaper, filtered through a distinctly casual, contemporary manga style.",
+    ],
+  },
+
+  "steins-gate": {
+    synopsis:
+      "In a small Akihabara apartment-lab, a self-proclaimed mad scientist " +
+      "and his two friends discover that their modified microwave can send " +
+      "messages into the past. At first it means small prizes and strange " +
+      "coincidences — then it means rewriting history, and SERN, a secretive " +
+      "research institute, taking an interest in what they have built.",
+    production: {
+      studio: "White Fox",
+      director: "Hiroshi Hamasaki and Takuya Satō",
+      source: "Visual novel by 5pb. and Nitroplus (2009)",
+      run: "2011 (24 episodes)",
+    },
+    worldBuilding:
+      "A recognizable 2010s Akihabara, from small shops to the chaotic " +
+      "apartment-lab, that becomes a stage for branching timeliness — each " +
+      "small change ripples into a noticeably different present.",
+    legacy:
+      "Considered a landmark science-fiction visual novel adaptation and " +
+      "widely praised for the coherence of its time-travel logic; the " +
+      "franchise has expanded into games, films and sequel series.",
+    themes:
+      "Responsibility for the consequences of our choices, and the grief of " +
+      "being the only person who remembers a changed world. The story pairs " +
+      "playful laboratory comedy with the slow accumulation of real loss.",
+    symbolism:
+      "The microwave, the sticker-covered lab equipment and the static " +
+      "fuzz of intercepting signals all suggest a world that can be tuned " +
+      "like a radio; the divergence meter turns an abstract idea into a " +
+      "number that keeps changing.",
+    philosophy:
+      "A story about determinism and its loopholes — whether the future is " +
+      "fixed, and what it costs to be the one person trying to shift it.",
+    characterPsychology:
+      "Okabe's theatrical 'Hououin Kyouma' persona reads as a shield for " +
+      "grief and guilt; the more seriously the story takes the stakes, the " +
+      "more often the act drops. His friendships are the emotional core.",
+    moralConflicts:
+      "The story is built around the problem of who deserves saving when " +
+      "every choice takes something from someone else — and whether a single " +
+      "life can be worth the many it might cost.",
+    hiddenMeanings:
+      "The recurring perfectly ordinary dialogue lines started after every " +
+      "phone call are a joke at first and a horror later — the series " +
+      "teaches the audience to read routine as evidence of a loop.",
+    memorableScenes:
+      "The slow pivot from lab comedy into desperation over the middle " +
+      "stretch — particularly the repeated, increasingly painful attempts " +
+      "to undo one decision — is the heart of the show for most viewers.",
+    funFacts: [
+      "The original visual novel was released in 2009 by 5pb. and Nitroplus.",
+      "The anime was directed by Hiroshi Hamasaki and Takuya Satō and " +
+        "animated by White Fox.",
+      "A feature film sequel, Steins;Gate: The Movie − Load Region of Déjà " +
+        "Vu, followed in 2013.",
+      "The show's opening song, 'Hacking to the Gate' by Kanako Itō, became a " +
+        "lasting fan favorite.",
+      "Its depiction of Akihabara in the late 2000s is now a time capsule " +
+        "of the area's electronics-shop era.",
+    ],
+    references: [
+      "Draws on real concepts from physics and information theory, including " +
+        "John Titor, an internet figure whose time-travel claims are referenced " +
+        "directly in the story.",
+      "References SERN, a fictional stand-in for CERN, and its Large Hadron " +
+        "Collider research.",
+    ],
+  },
+
+  erased: {
+    synopsis:
+      "Satoru Fujinuma keeps finding himself thrown back a few minutes at a " +
+      "time to prevent sudden tragedy — a phenomenon he calls Revival. After " +
+      "a murder in the present makes him the prime suspect, Revival sends him " +
+      "back eighteen years to his own childhood, where a classmate's " +
+      "disappearance becomes the crime he was never able to prevent.",
+    production: {
+      studio: "A-1 Pictures",
+      director: "Tomohiko Itō",
+      source: "Manga by Kei Sanbe, serialized in Young Ace (Kadokawa), 2012–2016",
+      run: "2016 (12 episodes)",
+    },
+    worldBuilding:
+      "A snowy, working-class town in 1988 Hokkaido and the same town " +
+      "eighteen years later — the contrast between the era's houses, school " +
+      "and shut-down streets carries much of the story's atmosphere.",
+    legacy:
+      "A compact, widely watched thriller whose first episode became a " +
+      "notable talking point for its structure; the anime is known as a " +
+      "faithful but condensed adaptation of the manga, with a different ending.",
+    themes:
+      "Second chances, the failure of adults to protect children, and the " +
+      "solitude of a child who has no one to tell. The story treats rescue " +
+      "as a daily, unglamorous practice rather than a single heroic act.",
+    symbolism:
+      "Snow and the recurring image of a cold, enclosed town underline the " +
+      "isolation of its children; the red of a scarf and coat marks warmth " +
+      "and vulnerability against the white landscape.",
+    philosophy:
+      "A fairly direct moral story about responsibility: a person who can " +
+      "see a disaster coming is not allowed to look away, even when it is " +
+      "inconvenient or frightening.",
+    characterPsychology:
+      "Satoru's adult detachment comes from having survived childhood " +
+      "anger and guilt; returning to his younger self lets him build the " +
+      "trust he failed to offer the first time around.",
+    moralConflicts:
+      "The story repeatedly asks what a child could possibly have done where " +
+      "adults failed, and makes the answer 'enough, if someone believed them' " +
+      "the emotional spine of the mystery.",
+    hiddenMeanings:
+      "The title's literal meaning — a town with only me in it — describes " +
+      "the protagonist's isolation, and the story's answer to it is the " +
+      "recovery of ordinary connections.",
+    memorableScenes:
+      "The sequence of Satoru waking up in his childhood room, grounded by " +
+      "the familiar ceiling and the noise of his mother in the house, is a " +
+      "clean, memorable hook for the series' central premise.",
+    funFacts: [
+      "The manga by Kei Sanbe ran from 2012 to 2016 and was collected in " +
+        "eight volumes.",
+      "The 2016 anime adaptation was produced by A-1 Pictures and aired as " +
+        "one twelve-episode season.",
+      "The series was a notable hit on streaming platforms and helped raise " +
+        "the profile of its source manga outside Japan.",
+      "A live-action film adaptation of the same manga was released in " +
+        "Japan in 2017.",
+      "The story is set in Hokkaido, and its snowbound setting is frequently " +
+        "described as a character in itself.",
+    ],
+    references: [
+      "The villain's methods and the missing-child case draw on well-known " +
+        "patterns from true-crime and detective fiction rather than the " +
+        "supernatural.",
+      "Satoru's ability is presented in the tradition of Japanese suspense " +
+        "manga's 'ordinary person with one strange gift' premise.",
+    ],
+  },
 };
 
 export function getEncyclopedia(slug: string): EncyclopediaEntry | undefined {

@@ -1,244 +1,151 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* ============================================================
+   ZKR VERANO — TIDE ATLAS DESIGN SYSTEM
+   One archive, six rooms. Dark sea-ink spine for Home, Anime and
+   Music; warm paper rooms for Gallery, Favorites and About.
+   Tokens first, then base, then the small set of shared utilities.
+   ============================================================ */
 
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+@theme {
+  /* Core brand */
+  --color-ink: #0b0f14;      /* deep sea ink */
+  --color-ink-2: #121821;    /* raised dark surface */
+  --color-foam: #f7f2e8;     /* primary text on dark */
+  --color-paper: #f3ede2;    /* warm paper */
+  --color-paper2: #e9e0d0;   /* deeper paper */
+  --color-cream: #f0e7d8;    /* keepsake cream */
+  --color-inktext: #1a1c20;  /* primary text on paper */
+  --color-muted-dark: #a7a093; /* secondary text on dark */
+  --color-body-dark: #cbc5b8;  /* body copy on dark */
+  --color-muted-light: #5e5a52; /* secondary text on paper */
 
-  /* ZKR VERANO custom colors — Magazine Noir palette (Project B design) */
-  --color-ink: #0a0a0a;
-  --color-ink-light: #141414;
-  --color-warm-white: #f5f0e8;
-  --color-sand: #c4b59a;
-  --color-sand-dim: #8a7d65;
-  --color-sand-faint: #5c5340;
-  --color-ocean: #2563eb;
-  --color-navy: #1e293b;
-  --color-coral: #e85d4a;
-  --color-palm: #166534;
-  --color-gold: #d4a574;
+  /* Room accents */
+  --color-cyan: #2fe0f0;
+  --color-coral: #ff6b4a;
+  --color-amber: #ffb454;
+  --color-violet: #b58cff;
+  --color-night: #0d0b14;
+  --color-plum: #1a0f12;
+  --color-printred: #c2452d;
+  --color-seablue: #274c77;
 
-  --font-display: "Instrument Serif", serif;
-  --font-body: "Inter Tight", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Type */
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.05 0 0);
-  --foreground: oklch(0.96 0.005 80);
-  --card: oklch(0.08 0.005 80);
-  --card-foreground: oklch(0.96 0.005 80);
-  --popover: oklch(0.08 0.005 80);
-  --popover-foreground: oklch(0.96 0.005 80);
-  --primary: oklch(0.75 0.05 80);
-  --primary-foreground: oklch(0.05 0 0);
-  --secondary: oklch(0.12 0.005 80);
-  --secondary-foreground: oklch(0.76 0.02 80);
-  --muted: oklch(0.15 0.005 80);
-  --muted-foreground: oklch(0.6 0.02 80);
-  --accent: oklch(0.12 0.005 80);
-  --accent-foreground: oklch(0.96 0.005 80);
-  --destructive: oklch(0.58 0.2 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.2 0.01 80);
-  --input: oklch(0.2 0.01 80);
-  --ring: oklch(0.75 0.05 80);
-  --chart-1: oklch(0.75 0.05 80);
-  --chart-2: oklch(0.6 0.1 200);
-  --chart-3: oklch(0.55 0.15 25);
-  --chart-4: oklch(0.4 0.1 140);
-  --chart-5: oklch(0.3 0.05 280);
-  --sidebar: oklch(0.08 0.005 80);
-  --sidebar-foreground: oklch(0.96 0.005 80);
-  --sidebar-primary: oklch(0.75 0.05 80);
-  --sidebar-primary-foreground: oklch(0.05 0 0);
-  --sidebar-accent: oklch(0.12 0.005 80);
-  --sidebar-accent-foreground: oklch(0.96 0.005 80);
-  --sidebar-border: oklch(0.2 0.01 80);
-  --sidebar-ring: oklch(0.75 0.05 80);
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-tide: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* -----------------------------------------------------------------
-     Legacy ZKR VERANO variable names (Project A's original token
-     names). Kept so every existing A component — which references
-     var(--ink), var(--gold), var(--foam), etc. — repaints in the
-     exact Project B palette without needing to be touched. */
+  /* Legacy variable names — mapped onto Tide Atlas so any component
+     still reading the old names keeps the new palette. */
   --ink: var(--color-ink);
-  --ink-deep: #050505;
-  --surface: var(--color-ink-light);
-  --ocean: var(--color-ocean);
-  --foam: var(--color-warm-white);
-  --foam-dim: var(--color-sand);
-  --foam-faint: var(--color-sand-faint);
-  --gold: var(--color-gold);
+  --ink-deep: #070a0e;
+  --surface: var(--color-ink-2);
+  --foam: var(--color-foam);
+  --foam-dim: var(--color-body-dark);
+  --foam-faint: var(--color-muted-dark);
+  --gold: var(--color-amber);
   --coral: var(--color-coral);
-  --violet: #a855f7; /* no Project B equivalent — kept as-is, additive only */
-  --glass-bg: rgba(20, 20, 20, 0.6);
-  --glass-border: rgba(245, 240, 232, 0.08);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-body);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-  button:not(:disabled),
-  [role="button"]:not([aria-disabled="true"]),
-  [type="button"]:not(:disabled),
-  [type="submit"]:not(:disabled),
-  [type="reset"]:not(:disabled),
-  a[href],
-  select:not(:disabled),
-  input[type="checkbox"]:not(:disabled),
-  input[type="radio"]:not(:disabled) {
-    @apply cursor-pointer;
-  }
-}
-
-@layer components {
-  .container {
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-
-  @media (min-width: 640px) {
-    .container {
-      padding-left: 2rem;
-      padding-right: 2rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .container {
-      padding-left: 3rem;
-      padding-right: 3rem;
-      max-width: 1400px;
-    }
-  }
-
-  .flex {
-    min-height: 0;
-    min-width: 0;
-  }
-}
-
-/* ============================================================
-   ZKR VERANO — EDITORIAL DESIGN SYSTEM (Project B, Magazine Noir)
-   ============================================================ */
-
-* {
-  box-sizing: border-box;
+  --violet: var(--color-violet);
+  --ocean: var(--color-cyan);
+  --glass-border: rgba(247, 242, 232, 0.12);
 }
 
 html {
   scroll-behavior: smooth;
   background: var(--color-ink);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  color-scheme: dark light;
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
+  background: var(--color-ink);
+  color: var(--color-foam);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 ::selection {
-  background: var(--color-gold);
+  background: var(--color-cyan);
   color: var(--color-ink);
 }
 
-a, button {
+a,
+button {
   -webkit-tap-highlight-color: transparent;
 }
 
 a:focus-visible,
 button:focus-visible,
-[tabindex]:focus-visible {
-  outline: 1px solid var(--color-gold);
-  outline-offset: 4px;
+[tabindex]:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* Editorial typography classes (Project B naming) */
-.editorial-display {
-  font-family: var(--font-display);
-  font-style: italic;
-  letter-spacing: -0.01em;
+/* Light rooms get a dark focus ring so it stays visible on paper. */
+.room-paper a:focus-visible,
+.room-paper button:focus-visible,
+.room-paper [tabindex]:focus-visible,
+.room-paper input:focus-visible {
+  outline-color: var(--color-printred);
 }
 
-.editorial-label {
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Shared layout helpers ---------- */
+
+.shell {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .shell { padding-inline: 2.5rem; }
+}
+@media (min-width: 1024px) {
+  .shell { padding-inline: 4rem; }
+}
+
+/* Functional label: JetBrains Mono, 12px minimum, never decorative clutter. */
+.label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  letter-spacing: 0.3em;
+  font-weight: 500;
 }
 
-/* Legacy Project A class names — same fonts, kept so every untouched
-   A component (which uses .font-display / .font-mono) still works. */
-.font-display {
+.display {
   font-family: var(--font-display);
-}
-.font-mono {
-  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
-/* Hairline draw animation (Project B naming) */
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+
+/* Thin underline that draws in from the left on hover/focus. */
 .hairline-draw {
   position: relative;
 }
@@ -247,104 +154,35 @@ button:focus-visible,
   position: absolute;
   left: 0;
   right: 100%;
-  bottom: -2px;
+  bottom: -3px;
   height: 1px;
   background: currentColor;
-  transition: right 0.5s var(--ease-editorial);
+  transition: right 0.35s var(--ease-out);
 }
 .hairline-draw:hover::after,
 .hairline-draw:focus-visible::after,
 .hairline-draw[data-active="true"]::after {
   right: 0;
 }
-@media (prefers-reduced-motion: reduce) {
-  .hairline-draw::after {
-    transition: none;
-  }
-}
 
-/* Legacy Project A alias — identical behavior, kept for untouched files */
-.underline-draw {
-  position: relative;
-}
-.underline-draw::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 100%;
-  bottom: -2px;
-  height: 1px;
-  background: currentColor;
-  transition: right 0.5s var(--ease-editorial);
-}
-.underline-draw:hover::after,
-.underline-draw:focus-visible::after,
-.underline-draw[data-active="true"]::after {
-  right: 0;
-}
-@media (prefers-reduced-motion: reduce) {
-  .underline-draw::after {
-    transition: none;
-  }
-}
-
-/* Image reveal */
 .img-reveal {
-  animation: img-reveal 0.8s var(--ease-editorial) both;
+  animation: img-reveal 0.8s var(--ease-tide) both;
 }
 @keyframes img-reveal {
-  from {
-    opacity: 0;
-    transform: scale(1.02);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
 }
 
-/* Mask reveal */
-.mask-reveal {
-  clip-path: inset(0 100% 0 0);
-  animation: mask-reveal 1s var(--ease-editorial) forwards;
-}
-@keyframes mask-reveal {
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-/* Vertical text */
 .text-vertical {
   writing-mode: vertical-rl;
   text-orientation: mixed;
 }
 
-/* Film grain overlay (Project B naming) */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
-}
-
-/* Legacy Project A alias */
-.grain {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
-}
-
-/* Marquee */
+/* Marquee strip (used by the ticker band and room headers). */
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+  animation: marquee-scroll var(--marquee-duration, 38s) linear infinite;
 }
 .marquee-track:hover {
   animation-play-state: paused;
@@ -354,7 +192,6 @@ button:focus-visible,
   to { transform: translateX(-50%); }
 }
 
-/* Scrollbar hide */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -363,70 +200,89 @@ button:focus-visible,
   display: none;
 }
 
-/* Premium frame for images */
-.premium-frame {
-  box-shadow:
-    0 1px 0 0 rgba(245, 240, 232, 0.06),
-    0 20px 40px -12px rgba(0, 0, 0, 0.5);
-}
-
-/* Legacy Project A alias */
-.hairline {
-  border-color: rgba(245, 240, 232, 0.08);
-}
-
-/* Legacy Project A shine border — kept for untouched A components */
-.shine-border {
-  position: relative;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(var(--shine-bg, var(--color-ink)), var(--shine-bg, var(--color-ink))) padding-box,
-    linear-gradient(90deg, transparent, var(--shine-color, var(--color-gold)), transparent) border-box;
-  background-size: 100% 100%, 250% 100%;
-  animation: shine-sweep 3.5s linear infinite;
-}
-@keyframes shine-sweep {
-  from {
-    background-position: 0 0, 200% 0;
-  }
-  to {
-    background-position: 0 0, -200% 0;
-  }
-}
-
-/* Slow, near-imperceptible Ken Burns drift for the hero background.
-   prefers-reduced-motion already zeroes animation-duration globally. */
+/* Slow Ken Burns drift for the Home cover still. */
 .animate-hero-kenburns {
-  animation: hero-kenburns 26s ease-in-out infinite alternate;
+  animation: hero-kenburns 30s ease-in-out infinite alternate;
   will-change: transform;
 }
 @keyframes hero-kenburns {
-  from {
-    transform: scale(1) translate(0, 0);
-  }
-  to {
-    transform: scale(1.07) translate(-0.5%, -0.5%);
-  }
+  from { transform: scale(1.02) translate(0, 0); }
+  to { transform: scale(1.1) translate(-0.8%, -0.6%); }
 }
 
-/* Link underline animation */
-.link-reveal {
-  position: relative;
-  overflow: hidden;
+/* Equalizer bars for the now-playing row. */
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
 }
-.link-reveal::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 1px;
+.eq-bar {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  transform-origin: bottom;
   background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.4s var(--ease-editorial);
+  animation: eq-bounce 0.9s ease-in-out infinite;
 }
-.link-reveal:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.eq-bar:nth-child(2) { animation-delay: 0.18s; }
+.eq-bar:nth-child(3) { animation-delay: 0.34s; }
+
+/* Image plate: soft photographic shadow, square corners. */
+.plate {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04),
+    0 24px 48px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* Hide native range track styling differences on the player. */
+input[type="range"].seek {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].seek::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(247, 242, 232, 0.18);
+}
+input[type="range"].seek::-moz-range-track {
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(247, 242, 232, 0.18);
+}
+input[type="range"].seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5.5px;
+  height: 14px;
+  width: 14px;
+  border-radius: 999px;
+  background: var(--color-coral);
+  border: 2px solid var(--color-plum);
+}
+input[type="range"].seek::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 999px;
+  background: var(--color-coral);
+  border: 2px solid var(--color-plum);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-hero-kenburns,
+  .marquee-track,
+  .eq-bar {
+    animation: none !important;
+  }
+  .eq-bar { transform: scaleY(0.55); }
 }

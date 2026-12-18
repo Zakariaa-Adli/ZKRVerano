@@ -9,95 +9,94 @@ function formatTime(seconds: number): string {
   return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
+/**
+ * Persistent mini player. Sits above the page, below the nav, and survives
+ * route changes because it lives outside the router outlet. The title link
+ * and the buttons are siblings (no interactive element nested in another).
+ */
 export default function MiniPlayer() {
   const player = usePlayer();
   const track = player.track;
 
   if (!track) return null;
 
-  const isActive = player.isPlaying;
+  const playing = player.isPlaying;
   const progress = player.duration > 0 ? (player.currentTime / player.duration) * 100 : 0;
 
   return (
     <AnimatePresence>
-      <motion.div
-        initial={{ y: 60, opacity: 0 }}
+      <motion.aside
+        key="mini-player"
+        aria-label="Now playing"
+        initial={{ y: 64, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        exit={{ y: 60, opacity: 0 }}
-        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed bottom-0 left-0 right-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-md border-t border-[var(--color-sand)]/10"
+        exit={{ y: 64, opacity: 0 }}
+        transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+        className="fixed bottom-0 left-0 right-0 z-50 bg-ink/95 backdrop-blur-md border-t border-white/10 text-foam"
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="h-[2px] w-full bg-[var(--color-sand)]/10">
+        <div className="h-[2px] w-full bg-white/10" aria-hidden="true">
           <div
-            className="h-full bg-[var(--color-gold)] transition-all duration-150"
+            className="h-full bg-coral transition-[width] duration-200 ease-linear"
             style={{ width: `${progress}%` }}
           />
         </div>
 
-        <div className="px-4 md:px-8 py-3 flex items-center justify-between gap-4">
-          <Link
-            to={`/music/${track.slug}`}
-            className="flex items-center gap-3 min-w-0 flex-1"
+        <div className="shell py-2.5 flex items-center gap-3 md:gap-6">
+          <button
+            onClick={() => player.toggle()}
+            className="shrink-0 w-10 h-10 rounded-full bg-coral text-ink flex items-center justify-center hover:bg-[#ff7d61] active:scale-95 transition"
+            aria-label={playing ? `Pause ${track.title}` : `Play ${track.title}`}
           >
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                player.toggle();
-              }}
-              className="shrink-0 w-8 h-8 flex items-center justify-center text-[var(--color-warm-white)] hover:text-[var(--color-gold)] transition-colors"
-              aria-label={isActive ? "Pause" : "Play"}
-            >
-              {isActive ? (
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
-                  <rect x="2" y="1" width="3.5" height="12" rx="1" />
-                  <rect x="8.5" y="1" width="3.5" height="12" rx="1" />
-                </svg>
-              ) : (
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
-                  <path d="M3 1.5L12 7L3 12.5V1.5Z" />
-                </svg>
-              )}
-            </button>
+            {playing ? (
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                <rect x="2" y="1" width="3.5" height="12" rx="0.8" />
+                <rect x="8.5" y="1" width="3.5" height="12" rx="0.8" />
+              </svg>
+            ) : (
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+                <path d="M3 1.5L12 7L3 12.5V1.5Z" />
+              </svg>
+            )}
+          </button>
 
-            <div className="min-w-0">
-              <p className="editorial-label text-[var(--color-warm-white)] truncate text-xs">
-                {track.title}
-              </p>
-              <p className="editorial-label text-[var(--color-sand-dim)] truncate text-[9px] mt-0.5">
-                {track.artist !== "—" ? track.artist : "UNKNOWN ARTIST"}
-              </p>
-            </div>
+          <Link to={`/music/${track.slug}`} className="min-w-0 flex-1 group">
+            <p className="text-[15px] font-medium leading-tight truncate group-hover:text-coral transition-colors">
+              {track.title}
+            </p>
+            <p className="label text-muted-dark truncate mt-0.5">
+              {track.artist !== "—" ? track.artist : "Unknown artist"}
+            </p>
           </Link>
 
-          <div className="hidden md:flex items-center gap-3 text-[9px] editorial-label text-[var(--color-sand-dim)]">
+          <div className="hidden md:flex items-center gap-2 label text-muted-dark tabular">
             <span>{formatTime(player.currentTime)}</span>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <span>{formatTime(player.duration)}</span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1 shrink-0">
             <button
               onClick={() => player.prev()}
-              className="w-7 h-7 flex items-center justify-center text-[var(--color-sand-dim)] hover:text-[var(--color-warm-white)] transition-colors"
+              className="w-10 h-10 flex items-center justify-center text-muted-dark hover:text-foam transition-colors"
               aria-label="Previous track"
             >
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
                 <path d="M10 1L2 6L10 11V1Z" />
               </svg>
             </button>
             <button
               onClick={() => player.next()}
-              className="w-7 h-7 flex items-center justify-center text-[var(--color-sand-dim)] hover:text-[var(--color-warm-white)] transition-colors"
+              className="w-10 h-10 flex items-center justify-center text-muted-dark hover:text-foam transition-colors"
               aria-label="Next track"
             >
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
                 <path d="M2 1L10 6L2 11V1Z" />
               </svg>
             </button>
           </div>
         </div>
-      </motion.div>
+      </motion.aside>
     </AnimatePresence>
   );
 }

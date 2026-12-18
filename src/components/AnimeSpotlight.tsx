@@ -1,80 +1,115 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ANIME } from "../data/anime";
-import { getAnimePoster } from "../lib/content";
+import { ANIME, getAnimeBySlug } from "../data/anime";
+import { getCoverAsset, getPosterAsset } from "../lib/content";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 
-const FEATURED = ANIME[1] ?? ANIME[0]; // Berserk by default — a different pick than the index's first entry
-const REST = ANIME.filter((a) => a.slug !== FEATURED.slug).slice(0, 4);
+const FEATURED = getAnimeBySlug("frieren") ?? ANIME[0];
+const OTHERS = ["death-note", "steins-gate", "erased", "monster", "vinland-saga"]
+  .map((slug) => ANIME.find((a) => a.slug === slug))
+  .filter((a): a is (typeof ANIME)[number] => Boolean(a));
 
 /**
- * An editorial magazine spread, not a card: one huge poster bleeding off
- * the top of the section, overlapped by oversized type rather than sitting
- * beside it in a box. Deliberately asymmetric — poster left, text starts
- * mid-image and continues right, so nothing reads as a bordered panel.
+ * Home — Night Screening spotlight.
+ * A single film still (the wide cover art) with the title set over its
+ * lower edge, the poster riding beside it like a ticket stub, and the rest
+ * of the new arrivals as a quiet running list.
  */
 export default function AnimeSpotlight() {
   const reduced = useReducedMotion();
-  const poster = getAnimePoster(FEATURED.slug);
+  const poster = getPosterAsset(FEATURED.slug);
+  const cover = getCoverAsset(FEATURED.slug);
 
   return (
-    <section className="relative px-6 md:px-12 py-24 md:py-36 overflow-hidden">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-4 items-start">
-        {/* poster — spans past the text column, bleeds toward the edge */}
-        <div className="md:col-span-5 md:col-start-1 relative">
-          <motion.div
-            initial={reduced ? undefined : { clipPath: "inset(100% 0 0 0)" }}
-            whileInView={reduced ? undefined : { clipPath: "inset(0% 0 0 0)" }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="aspect-[3/4] w-full max-w-md overflow-hidden"
-          >
-            {poster ? (
-              <img src={poster} alt="" className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center" style={{ background: "var(--surface)" }}>
-                <span className="w-[3px] h-16 bg-[var(--violet)]" aria-hidden="true" />
-              </div>
-            )}
-          </motion.div>
+    <section
+      aria-label="Anime spotlight"
+      className="relative bg-night text-foam py-24 md:py-32 overflow-hidden"
+      style={{ background: "radial-gradient(70% 60% at 15% 0%, rgba(181,140,255,0.12) 0%, rgba(13,11,20,0) 65%), var(--color-night)" }}
+    >
+      <div className="shell">
+        <div className="flex items-end justify-between gap-6 mb-10 md:mb-14">
+          <div>
+            <span className="label text-violet block mb-2">Night screening — 02</span>
+            <h2 className="display text-3xl md:text-4xl">Recently entered into the archive</h2>
+          </div>
+          <Link to="/anime" className="label text-muted-dark hover:text-foam transition-colors shrink-0 hidden sm:block">
+            All {ANIME.length} titles →
+          </Link>
         </div>
 
-        {/* text — overlaps the poster's column on desktop, starts partway
-            down instead of aligning with its top */}
-        <div className="md:col-span-8 md:col-start-4 md:-mt-16 relative z-10">
-          <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--violet)] block mb-4">
-            SPOTLIGHT
-          </span>
-          <Link to={`/anime/${FEATURED.slug}`} className="group block">
-            <h2 className="font-display italic text-[13vw] md:text-[6vw] leading-[0.92] text-[var(--foam)] group-hover:text-[var(--violet)] transition-colors duration-500">
-              {FEATURED.title}
-            </h2>
-          </Link>
-          <p className="font-mono text-[11px] tracking-[0.15em] text-[var(--foam-dim)] mt-6 max-w-md">
-            {FEATURED.genre}
-            {FEATURED.year ? ` · ${FEATURED.year}` : ""} ·{" "}
-            <span style={{ color: FEATURED.status === "WATCHED" ? "var(--gold)" : "var(--coral)" }}>
-              {FEATURED.status}
-            </span>
-          </p>
-
-          {/* the rest — a thin running list, not a second grid of boxes */}
-          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 pt-6 border-t border-[var(--foam)]/10">
-            {REST.map((a) => (
-              <Link
-                key={a.slug}
-                to={`/anime/${a.slug}`}
-                className="underline-draw font-mono text-[10px] tracking-[0.15em] text-[var(--foam-dim)] hover:text-[var(--foam)]"
+        <div className="grid md:grid-cols-12 gap-8 md:gap-10 items-end">
+          {/* Sticky-ticket poster */}
+          <div className="hidden md:block md:col-span-3">
+            {poster && (
+              <motion.div
+                initial={reduced ? undefined : { opacity: 0, y: 24 }}
+                whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                className="plate"
               >
-                {a.title.toUpperCase()}
-              </Link>
-            ))}
-            <Link
-              to="/anime"
-              className="underline-draw font-mono text-[10px] tracking-[0.15em] text-[var(--violet)]"
-            >
-              FULL ARCHIVE →
+                <img
+                  src={poster.src}
+                  srcSet={poster.srcSet}
+                  sizes="(min-width: 768px) 22vw, 100vw"
+                  width={poster.width}
+                  height={poster.height}
+                  alt={`Poster for ${FEATURED.title}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full aspect-[2/3] object-cover"
+                />
+              </motion.div>
+            )}
+          </div>
+
+          {/* Film still + title */}
+          <div className="md:col-span-9">
+            <Link to={`/anime/${FEATURED.slug}`} className="group block">
+              {cover && (
+                <div className="relative overflow-hidden border border-white/10 bg-ink">
+                  <img
+                    src={cover.src}
+                    srcSet={cover.srcSet}
+                    sizes="(min-width: 768px) 70vw, 100vw"
+                    width={cover.width}
+                    height={cover.height}
+                    alt={`${FEATURED.title} key art`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full aspect-[16/6] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{ background: "linear-gradient(180deg, rgba(13,11,20,0.05) 30%, rgba(13,11,20,0.92) 100%)" }}
+                  />
+                  <span className="absolute left-5 md:left-8 bottom-4 md:bottom-6 label text-violet">
+                    {FEATURED.year} · {FEATURED.studio} · {FEATURED.episodes} episodes
+                  </span>
+                </div>
+              )}
+
+              <h3 className="display text-[10vw] md:text-[4.6vw] leading-[0.95] mt-6 md:-mt-2 md:relative md:z-10 max-w-3xl transition-colors duration-300 group-hover:text-violet">
+                {FEATURED.title}
+              </h3>
             </Link>
+
+            <p className="text-body-dark text-[15px] md:text-base leading-relaxed max-w-2xl mt-5">
+              {FEATURED.synopsis}
+            </p>
+
+            <div className="mt-8 pt-5 border-t border-white/10 flex flex-wrap gap-x-7 gap-y-2">
+              {OTHERS.map((a) => (
+                <Link
+                  key={a.slug}
+                  to={`/anime/${a.slug}`}
+                  className="label text-muted-dark hover:text-foam transition-colors"
+                >
+                  {a.title}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </div>
