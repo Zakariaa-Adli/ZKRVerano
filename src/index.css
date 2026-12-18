@@ -61,6 +61,8 @@ html {
   scroll-behavior: smooth;
   background: var(--color-ink);
   color-scheme: dark light;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {

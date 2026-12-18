@@ -1,5 +1,4 @@
-/*
- * ZKR VERANO — Cover (Home hero)
+/*   ZKR VERANO — Cover (Home hero)
  * One full-bleed photographic cover: the beach still, graded to dusk and
  * sharpened in the image pipeline (the 9.9 MB GIF is no longer loaded).
  * Type sits at the corners like a film poster, with the five rooms listed
@@ -9,7 +8,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { HERO_IMAGE } from "../lib/content";
+const HERO_GIF_SRC = "/hero/beach.gif";
 
 const ROOMS = [
   { to: "/anime", label: "Anime", num: "02" },
@@ -37,24 +36,14 @@ export default function Hero() {
     >
       {/* Background still — parallax layer + slow Ken Burns layer */}
       <motion.div style={reduced ? undefined : { y: bgY }} className="absolute inset-0">
-        <div className="absolute inset-[-5%] animate-hero-kenburns">
-          <picture>
-            {HERO_IMAGE.avifSrcSet && (
-              <source type="image/avif" srcSet={HERO_IMAGE.avifSrcSet} sizes="100vw" />
-            )}
-            <img
-              src={HERO_IMAGE.src}
-              srcSet={HERO_IMAGE.srcSet}
-              sizes="100vw"
-              width={HERO_IMAGE.width}
-              height={HERO_IMAGE.height}
-              alt=""
-              aria-hidden="true"
-              fetchPriority="high"
-              decoding="async"
-              className="w-full h-full object-cover object-[center_42%] [filter:contrast(1.06)_saturate(0.82)_brightness(0.78)_hue-rotate(-8deg)]"
-            />
-          </picture>
+        <div className="absolute inset-0 animate-hero-kenburns">
+          <img
+            src={HERO_GIF_SRC}
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            className="w-full h-full object-cover object-[center_38%] max-w-full max-h-full min-w-0 [filter:contrast(1.05)_saturate(0.92)_brightness(0.96)_sepia(0.04)]"
+          />
         </div>
 
         {/* Dusk grade: ink top and bottom, a quiet sun-warm glow low right. */}
